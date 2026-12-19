@@ -56,7 +56,15 @@
       {% else %}<p class="empty">添加第一条用药记录后，这里会显示剂量曲线。</p>{% endif %}
     </div>
   </div>
-  <h2 class="history">历史记录</h2>
+  <details class="card history" {% if not selected %}open{% endif %}>
+    <summary><strong>示例记录与曲线</strong> · 虚构数据</summary>
+    <p class="meta">演示药物 A · 单位：片。以下五条数据仅演示记录方式，不提供用药指导。</p>
+    {{ demo|json_script:"example-series" }}
+    <canvas data-points="example-series" data-zone="Asia/Shanghai" role="img" aria-label="虚构记录折线图，数值详见下表"></canvas>
+    <div class="table-wrap"><table><thead><tr><th>记录时间（2025 年）</th><th>记录数量</th><th>进食状态</th></tr></thead>
+    <tbody>{% for point in demo %}<tr><td>{{ point.label }}</td><td>{{ point.amount }} 片</td><td>{{ point.meal }}</td></tr>{% endfor %}</tbody></table></div>
+  </details>
+  <h2 class="history">我的历史记录</h2>
   {% if page.object_list %}
   <div class="table-wrap card"><table><thead><tr><th scope="col">时间</th><th scope="col">药物</th><th scope="col">剂量</th><th scope="col">途径 / 进食</th><th scope="col">备注</th><th scope="col">操作</th></tr></thead>
     <tbody>{% for entry in page %}<tr><td>{{ entry.taken_at|date:"Y-m-d H:i" }}</td><td>{{ entry.medicine }}</td><td>{{ entry.amount|floatformat:"-3" }} {{ entry.unit }}</td><td>{{ entry.route|default:"未记录" }} / {{ entry.meal|default:"未记录" }}</td><td>{{ entry.note|default:"—" }}</td>

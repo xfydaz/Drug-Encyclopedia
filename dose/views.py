@@ -187,7 +187,17 @@ def records(request):
         series = entries.filter(medicine=selected[0], unit=selected[1])
         for entry in reversed(list(series[:90])):
             points.append({"time": entry.taken_at.isoformat(), "amount": float(entry.amount)})
+    demo = [
+        {"time": f"2025-06-{day:02d}T{hour}:00+08:00", "amount": amount,
+         "label": f"06-{day:02d} {hour}", "meal": meal}
+        for day, hour, amount, meal in (
+            (1, "08:12", 2, "已进食"), (2, "09:05", 1, "未记录"),
+            (3, "08:40", 2, "空腹"), (5, "10:16", 2, "已进食"),
+            (6, "09:22", 1, "已进食"),
+        )
+    ]
     return render(request, "dose/records.html", {
+        "demo": demo,
         "form": form, "page": paginate(request, entries), "choices": choices, "selected": selected,
         "library": Article.objects.filter(published=True, tags__name="药物简介").select_related("category"),
         "recent": [{"name": d.medicine, "unit": d.unit, "time": d.taken_at.isoformat(),

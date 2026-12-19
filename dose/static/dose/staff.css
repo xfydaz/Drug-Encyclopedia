@@ -120,3 +120,21 @@ body .aligned .writing-tools input[hidden]{display:none}
 .embedded-editor :is(#header,.breadcrumbs,.staff-menu,#footer){display:none!important}.embedded-editor #content{padding:18px}
 .cover-box{display:grid;gap:8px;padding:18px;border:1px dashed var(--line);border-radius:12px}.cover-box img{max-width:180px;max-height:120px}.cover-box button{justify-self:start}
 @media(max-width:760px){.editor-dialog{inset:0;width:100vw;height:100dvh;margin:0;border:0;border-radius:0}.embedded-editor #content{padding:12px}}
+/* Shared action treatments for editor, lists, and dashboard. */
+body :is(.quick a,.filter-button,.submit-row input[type=submit],.submit-row button,.writing-tools button,.editor-dialog header button,.cover-box button,#toolbar input[type=submit],.actions button,.object-tools a){
+  box-sizing:border-box;min-height:40px;padding:8px 16px;border-radius:11px;
+  font:600 14px/1.4 var(--font-family-primary);letter-spacing:0;
+  border:1px solid #365765;background:#18303e;color:#dceff3;
+  transition:background-color .15s,border-color .15s,box-shadow .15s;cursor:pointer;
+}
+body :is(.quick:not(.periods) a:first-child,.submit-row input[type=submit].default,.object-tools a.addlink){
+  color:#062931;background:linear-gradient(115deg,#91e2d4,#69cedb);border-color:#8cddda;box-shadow:0 2px 6px #06131e66;
+}
+body :is(.writing-tools button,.cover-box button){background:#102532;font-weight:500}
+body :is(.writing-tools button,.quick a,.submit-row button,.filter-button,.editor-dialog header button):hover{border-color:#79d5d8;background:#244655;color:#efffff}
+body :is(.quick a,.submit-row input,.submit-row button,.writing-tools button,.object-tools a,.filter-button,.editor-dialog button):focus-visible{outline:3px solid #a0e7ed;outline-offset:3px}
+body .submit-row a.deletelink{height:auto;background:#392532;border:1px solid #74505c;color:#ffc4cc;border-radius:11px;padding:9px 16px}
+body .object-tools a.addlink{padding-right:16px}
+body .submit-row{align-items:center;gap:8px}
+@media(max-width:850px){body :is(.quick a,.filter-button,.submit-row input[type=submit],.submit-row button,.writing-tools button,.editor-dialog header button,#toolbar input[type=submit],.actions button,.object-tools a){min-height:44px}.submit-row a.deletelink{min-height:24px}}
+@media(prefers-reduced-motion:reduce){body :is(.quick a,button,.submit-row input){transition:none}}
