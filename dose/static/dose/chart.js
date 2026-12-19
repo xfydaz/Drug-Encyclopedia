@@ -2,8 +2,11 @@
 
 for (const canvas of document.querySelectorAll("canvas[data-points]")) {
     const source = document.getElementById(canvas.dataset.points);
-    const points = JSON.parse(source.textContent).map(({time, amount}) => ({time: Date.parse(time), amount}));
-    if (!points.length) continue;
+    let points = JSON.parse(source.textContent).map(({time, amount}) => ({time: Date.parse(time), amount}));
+    canvas.addEventListener("preview", event => {
+        points = event.detail;
+        draw();
+    });
     const formatter = new Intl.DateTimeFormat("zh-CN", {
         month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
         timeZone: canvas.dataset.zone,
@@ -11,7 +14,7 @@ for (const canvas of document.querySelectorAll("canvas[data-points]")) {
 
     function draw() {
         const {width, height} = canvas.getBoundingClientRect();
-        if (width < 110 || height < 100) return;
+        if (!points.length || width < 110 || height < 100) return;
         const ctx = canvas.getContext("2d");
         const scale = window.devicePixelRatio || 1;
         canvas.width = Math.round(width * scale);
@@ -56,7 +59,8 @@ for (const canvas of document.querySelectorAll("canvas[data-points]")) {
         ctx.fillStyle = "#8cdde0";
         for (const point of points) {
             ctx.beginPath();
-            ctx.arc(x(point.time), y(point.amount), 3.5, 0, 2 * Math.PI);
+            ctx.fillStyle = point.draft ? "#ffb467" : "#8cdde0";
+            ctx.arc(x(point.time), y(point.amount), point.draft ? 6 : 3.5, 0, 2 * Math.PI);
             ctx.fill();
         }
     }

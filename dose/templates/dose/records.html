@@ -4,7 +4,41 @@
 <section class="section">
   <div class="section-heading"><div><h1>用药记录</h1><p class="lead">查看自己记录的剂量和时间。记录时区为 {{ zone }}。</p></div>
   <a href="{% url 'password_change' %}">修改密码</a></div>
-  <div class="record-grid">
+  <link rel="stylesheet" href="{% static 'dose/entry.css' %}">
+  <form method="post" class="card fields recorder" id="recorder">
+    {% csrf_token %}{{ form.non_field_errors }}
+    <h2>新的记录</h2>
+    <div>{{ form.medicine.as_field_group }}</div>
+    <div id="picker">
+      <label for="lookup">选择药物</label>
+      <input id="lookup" type="search" placeholder="搜索中文名、英文名或别名" autocomplete="off">
+      <div class="library">
+        {% for drug in library %}
+        <button type="button" class="drug" data-name="{{ drug.title }}" data-url="{% url 'article' drug.slug %}" data-summary="{{ drug.summary }}" data-key="{{ drug.slug }} {{ drug.title }} {{ drug.aliases }}">
+          <strong>{{ drug.title }}</strong><small>{{ drug.slug|capfirst }}</small><span>{{ drug.category|default:"药物简介" }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <button type="button" id="custom" class="quiet">＋ 自行填写药名</button>
+    </div>
+    <div id="details">
+      <div id="chosen" hidden><strong></strong> <button type="button" class="quiet" id="change">更换药物</button><p></p><a target="_blank" rel="noopener">查看百科 ↗</a></div>
+      <div class="pair"><div>{{ form.route.as_field_group }}</div><div>{{ form.meal.as_field_group }}</div></div>
+      <div class="pair"><div>{{ form.amount.as_field_group }}</div><div>{{ form.unit.as_field_group }}</div></div>
+      <div id="scale" hidden><output></output><input type="range" aria-label="微调已记录的剂量" min="0.001" step="0.001"><small>拖动微调 · 刻度随输入值变化，仅用于编辑记录</small></div>
+      <div class="pair"><div>{{ form.taken_at.as_field_group }}</div><div>{{ form.note.as_field_group }}</div></div>
+      <div class="preview" hidden><h3>保存前预览</h3><p class="meta"></p>
+        <canvas id="draft" data-points="draft-data" data-zone="{{ zone }}" aria-label="历史剂量与本次输入"></canvas>
+      </div>
+      <button type="submit">保存并查看曲线</button>
+      <a href="{% url 'records' %}">取消</a>
+    </div>
+  </form>
+  {{ recent|json_script:"recent" }}
+  <script type="application/json" id="draft-data">[]</script>
+  <script src="{% static 'dose/chart.js' %}?v=3" defer></script>
+  <script src="{% static 'dose/entry.js' %}" defer></script>
+  <div class="history">
     <div class="card"><h2>剂量曲线</h2>
       {% if selected %}
       <form method="get" class="filters">
@@ -18,19 +52,17 @@
       {{ points|json_script:"dose-points" }}
       {{ zone|json_script:"dose-zone" }}
       <canvas id="dose-chart" data-points="dose-points" data-zone="{{ zone }}" role="img" aria-label="{{ selected.0 }}用药剂量曲线，明细在下方的历史记录中。" height="270"></canvas>
-      <script src="{% static 'dose/chart.js' %}" defer></script>
+
       {% else %}<p class="empty">添加第一条用药记录后，这里会显示剂量曲线。</p>{% endif %}
     </div>
-    <form method="post" class="card fields"><h2>添加记录</h2>{% csrf_token %}{{ form.as_div }}<button type="submit">保存记录</button></form>
   </div>
   <h2 class="history">历史记录</h2>
   {% if page.object_list %}
-  <div class="table-wrap card"><table><thead><tr><th scope="col">时间</th><th scope="col">药物</th><th scope="col">剂量</th><th scope="col">备注</th><th scope="col">操作</th></tr></thead>
-    <tbody>{% for entry in page %}<tr><td>{{ entry.taken_at|date:"Y-m-d H:i" }}</td><td>{{ entry.medicine }}</td><td>{{ entry.amount|floatformat:"-3" }} {{ entry.unit }}</td><td>{{ entry.note|default:"—" }}</td>
+  <div class="table-wrap card"><table><thead><tr><th scope="col">时间</th><th scope="col">药物</th><th scope="col">剂量</th><th scope="col">途径 / 进食</th><th scope="col">备注</th><th scope="col">操作</th></tr></thead>
+    <tbody>{% for entry in page %}<tr><td>{{ entry.taken_at|date:"Y-m-d H:i" }}</td><td>{{ entry.medicine }}</td><td>{{ entry.amount|floatformat:"-3" }} {{ entry.unit }}</td><td>{{ entry.route|default:"未记录" }} / {{ entry.meal|default:"未记录" }}</td><td>{{ entry.note|default:"—" }}</td>
       <td><form method="post" action="{% url 'delete_record' entry.pk %}">{% csrf_token %}<button type="submit" class="quiet danger">删除</button></form></td>
     </tr>{% endfor %}</tbody>
   </table></div>{% else %}<p class="empty">目前没有用药记录。</p>{% endif %}
   {% include "dose/pagination.html" %}
 </section>
 {% endblock %}
-

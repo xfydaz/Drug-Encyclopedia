@@ -1,3 +1,5 @@
+from urllib.parse import urlencode
+
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
@@ -27,7 +29,7 @@ def home(request):
     query = request.GET.get("q", "").strip()[:120]
     articles = Article.objects.filter(published=True)
     if query:
-        articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query))
+        articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query) | Q(aliases__icontains=query) | Q(slug__icontains=query))
     category = request.GET.get("category", "")[:60]
     tag = request.GET.get("tag", "")[:40]
     if category:
@@ -123,7 +125,7 @@ def records(request):
         entry.user = request.user
         entry.save()
         messages.success(request, "已保存用药记录。")
-        return redirect("records")
+        return redirect("/records/?" + urlencode({"medicine": entry.medicine, "unit": entry.unit}))
     choices = list(entries.order_by("medicine", "unit").values_list("medicine", "unit").distinct())
     selected = choices[0] if choices else None
     requested = (request.GET.get("medicine"), request.GET.get("unit"))
@@ -136,6 +138,9 @@ def records(request):
             points.append({"time": entry.taken_at.isoformat(), "amount": float(entry.amount)})
     return render(request, "dose/records.html", {
         "form": form, "page": paginate(request, entries), "choices": choices, "selected": selected,
+        "library": Article.objects.filter(published=True, tags__name="药物简介").select_related("category"),
+        "recent": [{"name": d.medicine, "unit": d.unit, "time": d.taken_at.isoformat(),
+                    "amount": float(d.amount)} for d in entries[:90]],
         "points": points, "zone": timezone.get_current_timezone_name(),
     })
 

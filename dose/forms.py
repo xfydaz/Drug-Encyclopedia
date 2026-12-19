@@ -25,8 +25,8 @@ class ReplyForm(forms.ModelForm):
 class DoseForm(forms.ModelForm):
     class Meta:
         model = Dose
-        fields = ("medicine", "amount", "unit", "taken_at", "note")
-        widgets = {"taken_at": forms.DateTimeInput(format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"})}
+        fields = ("medicine", "route", "meal", "amount", "unit", "taken_at", "note")
+        widgets = {"meal": forms.RadioSelect(), "taken_at": forms.DateTimeInput(format="%Y-%m-%dT%H:%M", attrs={"type": "datetime-local"})}
 
     def clean_taken_at(self):
         value = self.cleaned_data["taken_at"]

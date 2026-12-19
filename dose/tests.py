@@ -1,7 +1,8 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from .models import Article, Category, Tag
 
 
+@override_settings(SECURE_SSL_REDIRECT=False)
 class ArchiveTests(TestCase):
     def test_archive(self):
         category = Category.objects.create(name="药理")
@@ -20,6 +21,7 @@ class ArchiveTests(TestCase):
         self.assertContains(self.client.get("/", {"tag": "missing"}), "没有匹配")
 
 
+@override_settings(SECURE_SSL_REDIRECT=False)
 class StaffTests(TestCase):
     def test_staff_navigation(self):
         from django.contrib.auth.models import User
@@ -30,3 +32,16 @@ class StaffTests(TestCase):
             self.assertContains(response, "管理导航")
             self.assertContains(response, "百科内容")
             self.assertContains(response, "staff.css")
+
+    def test_recorder(self):
+        from django.contrib.auth.models import User
+        from .models import Dose
+        self.client.force_login(User.objects.create(username="reader"))
+        item = Article.objects.create(title="美金刚", slug="memantine", published=True)
+        item.tags.add(Tag.objects.create(name="药物简介"))
+        self.assertContains(self.client.get("/records/"), 'data-name="美金刚"')
+        response = self.client.post("/records/", {"medicine": "美金刚", "amount": "2.5",
+            "unit": "mg", "taken_at": "2025-01-01T10:00", "meal": "已进食", "route": "口服"}, follow=True)
+        self.assertContains(response, "口服 / 已进食")
+        self.assertEqual(response.context["selected"], ("美金刚", "mg"))
+        self.assertEqual(Dose.objects.count(), 1)

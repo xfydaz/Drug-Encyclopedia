@@ -1,0 +1,23 @@
+.recorder [hidden]{display:none!important}
+.recorder{padding:clamp(14px,3vw,32px)}
+.library{max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.drug{display:flex;width:100%;justify-content:flex-start;gap:12px;background:transparent;border-radius:0;border-bottom:1px solid var(--line);color:var(--text);min-height:58px;text-align:left;white-space:normal;flex-wrap:wrap}
+.drug:hover,.drug:focus-visible{background:#18313b}
+.drug small,.recorder small{color:var(--muted);font-weight:400}
+.drug span{margin-left:auto;font-size:.8rem;color:var(--accent);padding:2px 8px;border-radius:6px;background:#213641}
+#custom{width:100%;border-style:dashed;padding:16px}
+#details>*{margin-bottom:18px}
+#chosen strong,#scale output{font-size:1.5rem}
+#chosen button{float:right}
+#chosen p{margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#id_meal{display:flex;gap:6px}
+#id_meal>div{flex:1}
+#id_meal label{padding:10px 2px;text-align:center;border-radius:9px;background:#172730;border:1px solid var(--line);cursor:pointer;font-size:.9rem}
+#id_meal label:has(:checked){border-color:var(--accent);color:var(--accent)}
+#id_meal input{position:absolute;opacity:0;width:1px}
+#id_meal label:focus-within{outline:2px solid var(--accent)}
+#scale input{padding:0;accent-color:var(--accent)}
+.preview{padding:16px;background:#0b151d;border:1px solid var(--line);border-radius:14px}
+#details button[type=submit]{margin-right:14px}
+@media(max-width:650px){.pair{grid-template-columns:minmax(0,1fr);gap:12px}.drug{padding:12px;gap:6px}.preview{padding:9px}.drug small{font-size:.75rem}}

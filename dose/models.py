@@ -33,6 +33,7 @@ class Tag(models.Model):
 
 
 class Article(models.Model):
+    aliases = models.CharField("英文名及别名", max_length=300, blank=True)
     category = models.ForeignKey(Category, verbose_name="分类", blank=True, null=True,
                                  on_delete=models.SET_NULL)
     tags = models.ManyToManyField(Tag, verbose_name="标签", blank=True)
@@ -83,6 +84,10 @@ class Reply(models.Model):
 
 
 class Dose(models.Model):
+    route = models.CharField("给药途径", max_length=16, blank=True,
+                            choices=[(v, v) for v in ("口服", "外用", "吸入", "注射", "其他")])
+    meal = models.CharField("进食状态", max_length=8, blank=True,
+                           choices=[("", "未记录"), ("空腹", "空腹"), ("已进食", "已进食")])
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     medicine = models.CharField("药物名称", max_length=120)
     amount = models.DecimalField("剂量", max_digits=10, decimal_places=3, validators=[MinValueValidator(0.001)])
