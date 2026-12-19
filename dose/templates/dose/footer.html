@@ -1,0 +1,19 @@
+{% if notice %}<section class="footnote"><h2>免责声明</h2>{{ notice }}</section>{% endif %}
+{% if contact %}<section class="footnote"><h2>联系方式与纠错</h2>{{ contact }}</section>{% endif %}
+{% if config.show_info %}
+<section class="card attribution">
+  <h3>{{ entry.title }}</h3><a href="{{ url }}">{{ url }}</a>
+  <p>{% if entry.credit or config.credit %}作者 · {{ entry.credit|default:config.credit }}　{% endif %}
+  {% if entry.published_on %}发布于 {{ entry.published_on|date:"Y-m-d" }}　{% endif %}
+  {% if config.license_name %}{% if config.license_url %}<a href="{{ config.license_url }}">{{ config.license_name }}</a>{% else %}{{ config.license_name }}{% endif %}{% endif %}</p>
+  <p>距上次编辑 {{ entry.updated_at|timesince }} · 请核对最新资料</p>
+</section>
+{% endif %}
+<nav class="neighbors" aria-label="文章导航">
+{% if previous %}<a class="card" href="{% url 'article' previous.slug %}">‹ 上一篇 · {{ previous.title }}</a>{% endif %}
+{% if following %}<a class="card" href="{% url 'article' following.slug %}">下一篇 · {{ following.title }} ›</a>{% endif %}
+</nav>
+<div class="neighbors">
+{% if related %}<section class="card"><h2>相关文章</h2>{% for item in related %}<a class="suggest" href="{% url 'article' item.slug %}">{{ item.title }} <small>{{ item.updated_at|date:"Y-m-d" }}</small></a>{% endfor %}</section>{% endif %}
+{% if random_articles %}<section class="card"><h2>随机文章</h2>{% for item in random_articles %}<a class="suggest" href="{% url 'article' item.slug %}">{{ item.title }} <small>{{ item.updated_at|date:"Y-m-d" }}</small></a>{% endfor %}</section>{% endif %}
+</div>

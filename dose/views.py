@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 from markdown_it import MarkdownIt
 
 from .forms import DoseForm, RegisterForm, ReplyForm, TopicForm
-from .models import Article, Category, Tag, Dose, Invitation, RegistrationPolicy, Topic
+from .models import ArticleSettings, Article, Category, Tag, Dose, Invitation, RegistrationPolicy, Topic
 
 markdown = MarkdownIt("commonmark", {"html": False}).disable("image")
 
@@ -28,8 +28,23 @@ def paginate(request, queryset):
 def home(request):
     query = request.GET.get("q", "").strip()[:120]
     articles = Article.objects.filter(published=True)
+    sections = {"drugs": "药物数据库", "chemistry": "化学物质", "mechanism": "药理机制", "sources": "文献资料"}
+    section = request.GET.get("section", "")
+    if section == "drugs":
+        articles = articles.filter(tags__name="药物简介")
+    elif section == "chemistry":
+        articles = articles.exclude(cas="", formula="")
+    elif section == "mechanism":
+        articles = articles.exclude(mechanism="")
+    elif section == "sources":
+        articles = articles.exclude(source="")
+    else:
+        section = ""
     if query:
-        articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query) | Q(aliases__icontains=query) | Q(slug__icontains=query))
+        articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query) | Q(aliases__icontains=query) |
+                                   Q(slug__icontains=query) | Q(cas__icontains=query) |
+                                   Q(formula__icontains=query.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))) |
+                                   Q(mechanism__icontains=query) | Q(source_label__icontains=query))
     category = request.GET.get("category", "")[:60]
     tag = request.GET.get("tag", "")[:40]
     if category:
@@ -43,6 +58,7 @@ def home(request):
         entry.year = timezone.localtime(entry.updated_at).year
         entry.year_total = counts.get(entry.year, 0)
     return render(request, "dose/home.html", {
+        "section": section, "heading": sections.get(section, "文章归档"),
         "page": page, "q": query, "category": category, "tag": tag,
         "categories": Category.objects.filter(article__published=True).distinct(),
         "tags": Tag.objects.filter(article__published=True).distinct(),
@@ -51,7 +67,28 @@ def home(request):
 
 def article(request, slug):
     entry = get_object_or_404(Article, slug=slug, published=True)
-    return render(request, "dose/article.html", {"entry": entry, "html": mark_safe(markdown.render(entry.body))})
+    config = ArticleSettings.objects.filter(pk=1).first() or ArticleSettings()
+    others = Article.objects.filter(published=True).exclude(pk=entry.pk)
+    context = {
+        "entry": entry, "config": config, "url": request.build_absolute_uri(request.path),
+        "html": mark_safe(markdown.render(entry.body)),
+        "notice": mark_safe(markdown.render(config.disclaimer)),
+        "contact": mark_safe(markdown.render(config.contact)),
+    }
+    if config.navigation:
+        context["previous"] = others.filter(pk__lt=entry.pk).order_by("-pk").first()
+        context["following"] = others.filter(pk__gt=entry.pk).order_by("pk").first()
+    if config.related:
+        matches = Q(tags__in=entry.tags.exclude(name="药物简介"))
+        if entry.category_id:
+            matches |= Q(category_id=entry.category_id)
+        context["related"] = list(others.filter(matches).distinct()[:5])
+        if not context["related"]:
+            context["related"] = list(others.filter(tags__in=entry.tags.all()).distinct()[:2])
+    if config.random:
+        remaining = others.exclude(pk__in=[a.pk for a in context.get("related", [])])
+        context["random_articles"] = remaining.order_by("?")[:5]
+    return render(request, "dose/article.html", context)
 
 
 def forum(request):
@@ -152,3 +189,4 @@ def delete_record(request, pk):
     get_object_or_404(Dose, pk=pk, user=request.user).delete()
     messages.success(request, "已删除用药记录。")
     return redirect("records")
+

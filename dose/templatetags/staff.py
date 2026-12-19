@@ -5,6 +5,7 @@ SECTIONS = (
     ("百科内容", ("Article", "Category", "Tag")),
     ("社区讨论", ("Topic", "Reply")),
     ("用户与权限", ("User", "Group")),
+    ("网站设置", ("ArticleSettings",)),
     ("注册管理", ("RegistrationPolicy", "Invitation")),
 )
 

@@ -1,12 +1,25 @@
 from django.contrib import admin
 
-from .models import Article, Category, Tag, Invitation, RegistrationPolicy, Reply, Topic
+from .models import ArticleSettings, Article, Category, Tag, Invitation, RegistrationPolicy, Reply, Topic
 
 admin.site.site_header = "管理后台"
 admin.site.site_title = "药物百科管理"
 admin.site.index_title = "管理概览"
 admin.site.enable_nav_sidebar = True
 
+
+
+@admin.register(ArticleSettings)
+class SettingsAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not ArticleSettings.objects.exists() and super().has_add_permission(request)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def save_model(self, request, obj, form, change):
+        obj.pk = 1
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(Category, Tag)

@@ -45,3 +45,15 @@ class StaffTests(TestCase):
         self.assertContains(response, "口服 / 已进食")
         self.assertEqual(response.context["selected"], ("美金刚", "mg"))
         self.assertEqual(Dose.objects.count(), 1)
+
+    def test_library_and_footer(self):
+        from .models import ArticleSettings
+        entry = Article.objects.create(title="美金刚", slug="memantine", published=True,
+                                       cas="19982-08-2", formula="C12H21N", mechanism="受体")
+        Article.objects.create(title="未发布内容", slug="draft")
+        for query in ("19982-08-2", "C₁₂H₂₁N", "memantine"):
+            self.assertContains(self.client.get("/", {"section":"chemistry", "q":query}), entry.title)
+        ArticleSettings.objects.update(contact="**联系编辑**")
+        response = self.client.get("/wiki/memantine/")
+        self.assertContains(response, "<strong>联系编辑</strong>")
+        self.assertNotContains(response, "未发布内容")

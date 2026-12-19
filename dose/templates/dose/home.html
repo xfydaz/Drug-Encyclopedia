@@ -1,24 +1,24 @@
 {% extends "dose/base.html" %}
 {% load static %}{% block content %}
-<section class="hero">
-  <div><h1>药物百科</h1>
-  <p>查阅药物资料，参与讨论，整理自己的用药记录。</p>
+<section class="explore">
+  <h1>探索药物科学</h1>
   <form action="#archive" method="get" class="search" role="search">
+    {% if section %}<input type="hidden" name="section" value="{{ section }}">{% endif %}
     {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
     {% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}
-    <label class="sr-only" for="search">搜索药名和文章标题</label>
-    <input id="search" name="q" type="search" value="{{ q }}" placeholder="药名或文章标题">
-    <button type="submit">搜索</button>
+    <input id="search" name="q" type="search" value="{{ q }}" aria-label="搜索药名、CAS 号、分子式" placeholder="药名、CAS 号、分子式">
+    <button>搜索</button>
   </form>
-<div class="hero-actions"><a href="/records/" class="button">＋ 用药记录</a><a href="/forum/" class="button secondary">进入讨论区</a></div></div>
-<div class="hero-chart"><h2>个人剂量曲线</h2><p class="meta">虚构记录示例 · 每次记录的剂量（mg）</p>
-<script type="application/json" id="example">[{"time":"2025-01-01T08:00+08:00","amount":2},{"time":"2025-01-02T09:00+08:00","amount":4},{"time":"2025-01-03T08:00+08:00","amount":3},{"time":"2025-01-04T10:00+08:00","amount":5},{"time":"2025-01-05T08:00+08:00","amount":2}]</script>
-<canvas data-points="example" data-zone="Asia/Shanghai" aria-label="虚构剂量记录示例"></canvas>
-<script src="{% static 'dose/chart.js' %}" defer></script></div>
+  <nav class="portals" aria-label="知识库">
+    <a href="/?section=drugs#archive"><i class="pill"></i>药物数据库<small>药物名称与用途</small></a>
+    <a href="/?section=chemistry#archive"><i>⚛</i>化学物质<small>登记号与分子式</small></a>
+    <a href="/?section=mechanism#archive"><i>⌬</i>药理机制<small>作用靶点与机制</small></a>
+    <a href="/?section=sources#archive"><i>▤</i>文献资料<small>查阅原始来源</small></a>
+  </nav>
 </section>
 <section id="archive" class="section">
-  <div class="section-heading"><h2>文章归档 · {{ page.paginator.count }} 篇</h2>
-    {% if category or tag or q %}<a href="/#archive">清除筛选</a>{% endif %}
+  <div class="section-heading"><h2>{{ heading }} · {{ page.paginator.count }} 篇</h2>
+    {% if section or category or tag or q %}<a href="/#archive">清除筛选</a>{% endif %}
   </div>
   {% if categories or category %}
   <nav class="facets" aria-label="文章分类">
@@ -39,6 +39,10 @@
         <time datetime="{{ entry.updated_at|date:'c' }}">{{ entry.updated_at|date:"m-d" }}</time>
         <h3><a href="{% url 'article' entry.slug %}">{{ entry.title }}</a></h3>
         {% include "dose/labels.html" %}
+        {% if section == "chemistry" %}<p class="detail">CAS {{ entry.cas }} · {{ entry.formula }}</p>
+        {% elif section == "mechanism" %}<p class="detail">{{ entry.mechanism }}</p>
+        {% elif section == "sources" %}<p class="detail"><a href="{{ entry.source }}">{{ entry.source_label|default:"查看资料" }} ↗</a></p>
+        {% elif section == "drugs" %}<p class="detail">{{ entry.summary }}</p>{% endif %}
       </article>
     {% empty %}<p>{% if q or category or tag %}没有匹配的文章，请调整筛选条件。{% else %}目前还没有已发布的百科文章。{% endif %}</p>{% endfor %}
   </div>

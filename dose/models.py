@@ -32,7 +32,39 @@ class Tag(models.Model):
         return self.name
 
 
+class ArticleSettings(models.Model):
+    disclaimer = models.TextField("免责声明（支持 Markdown）", blank=True,
+        default="本文供学习与查阅，不能替代医生或药师的个体化建议。请勿仅凭文章内容自行开始、调整或停止用药。")
+    contact = models.TextField("联系方式与纠错说明（支持 Markdown）", blank=True)
+    credit = models.CharField("默认署名", max_length=100, blank=True)
+    license_name = models.CharField("许可协议名称", max_length=120, blank=True)
+    license_url = models.URLField("许可协议链接", blank=True)
+    show_info = models.BooleanField("显示文章信息与更新时间", default=True)
+    navigation = models.BooleanField("显示上一篇和下一篇", default=True)
+    related = models.BooleanField("显示相关文章", default=True)
+    random = models.BooleanField("显示随机文章", default=True)
+
+    class Meta:
+        verbose_name = verbose_name_plural = "文章页设置"
+
+    def __str__(self):
+        return "全站文章页设置"
+
+
 class Article(models.Model):
+    credit = models.CharField("文章署名（可覆盖默认值）", max_length=100, blank=True)
+    published_on = models.DateField("发布日期", null=True, blank=True)
+    cas = models.CharField("CAS 登记号", max_length=30, blank=True)
+    formula = models.CharField("分子式", max_length=80, blank=True)
+    mechanism = models.TextField("药理机制", blank=True)
+    source = models.URLField("参考资料链接", blank=True)
+    source_label = models.CharField("资料名称", max_length=150, blank=True)
+
+    def save(self, *args, **kwargs):
+        if self.published and not self.published_on:
+            self.published_on = timezone.localdate()
+        super().save(*args, **kwargs)
+
     aliases = models.CharField("英文名及别名", max_length=300, blank=True)
     category = models.ForeignKey(Category, verbose_name="分类", blank=True, null=True,
                                  on_delete=models.SET_NULL)

@@ -6,6 +6,10 @@
   <h1>{{ entry.title }}</h1><p class="lead">{{ entry.summary }}</p>
   <time datetime="{{ entry.updated_at|date:'c' }}">更新于 {{ entry.updated_at|date:"Y-m-d" }}</time>
   {% include "dose/labels.html" %}
+  {% if entry.cas or entry.formula %}<p>CAS {{ entry.cas }} · {{ entry.formula }}（母体化合物）</p>{% endif %}
+  {% if entry.mechanism %}<h2>药理机制</h2><p>{{ entry.mechanism }}</p>{% endif %}
+  {% if entry.source %}<a href="{{ entry.source }}">{{ entry.source_label|default:"查阅来源" }} ↗</a>{% endif %}
   <div class="markdown">{{ html }}</div>
-</article>
+{% include "dose/footer.html" %}</article>
 {% endblock %}
+
