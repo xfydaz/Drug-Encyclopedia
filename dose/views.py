@@ -4,7 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import F, Q
-from django.http import HttpResponse
+from django.db.models import Count
+from django.db.models.functions import ExtractYear
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.safestring import mark_safe
@@ -13,7 +14,7 @@ from django.views.decorators.http import require_POST
 from markdown_it import MarkdownIt
 
 from .forms import DoseForm, RegisterForm, ReplyForm, TopicForm
-from .models import Article, Dose, Invitation, RegistrationPolicy, Topic
+from .models import Article, Category, Tag, Dose, Invitation, RegistrationPolicy, Topic
 
 markdown = MarkdownIt("commonmark", {"html": False}).disable("image")
 
@@ -27,7 +28,23 @@ def home(request):
     articles = Article.objects.filter(published=True)
     if query:
         articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query))
-    return render(request, "dose/home.html", {"page": paginate(request, articles), "q": query})
+    category = request.GET.get("category", "")[:60]
+    tag = request.GET.get("tag", "")[:40]
+    if category:
+        articles = articles.filter(category__name=category)
+    if tag:
+        articles = articles.filter(tags__name=tag)
+    counts = dict(articles.order_by().values_list(ExtractYear("updated_at")).annotate(Count("pk")))
+    articles = articles.select_related("category").prefetch_related("tags").order_by("-updated_at", "-pk")
+    page = paginate(request, articles)
+    for entry in page:
+        entry.year = timezone.localtime(entry.updated_at).year
+        entry.year_total = counts.get(entry.year, 0)
+    return render(request, "dose/home.html", {
+        "page": page, "q": query, "category": category, "tag": tag,
+        "categories": Category.objects.filter(article__published=True).distinct(),
+        "tags": Tag.objects.filter(article__published=True).distinct(),
+    })
 
 
 def article(request, slug):

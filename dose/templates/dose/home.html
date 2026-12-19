@@ -3,7 +3,9 @@
 <section class="hero">
   <div><h1>药物百科</h1>
   <p>查阅药物资料，参与讨论，整理自己的用药记录。</p>
-  <form method="get" class="search" role="search">
+  <form action="#archive" method="get" class="search" role="search">
+    {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+    {% if tag %}<input type="hidden" name="tag" value="{{ tag }}">{% endif %}
     <label class="sr-only" for="search">搜索药名和文章标题</label>
     <input id="search" name="q" type="search" value="{{ q }}" placeholder="药名或文章标题">
     <button type="submit">搜索</button>
@@ -14,16 +16,32 @@
 <canvas data-points="example" data-zone="Asia/Shanghai" aria-label="虚构剂量记录示例"></canvas>
 <script src="{% static 'dose/chart.js' %}" defer></script></div>
 </section>
-<section class="section">
-  <h2>{% if q %}搜索结果{% else %}百科文章{% endif %}</h2>
-  <div class="cards">
+<section id="archive" class="section">
+  <div class="section-heading"><h2>文章归档 · {{ page.paginator.count }} 篇</h2>
+    {% if category or tag or q %}<a href="/#archive">清除筛选</a>{% endif %}
+  </div>
+  {% if categories or category %}
+  <nav class="facets" aria-label="文章分类">
+    <a class="chip" {% if not category %}aria-current="true"{% endif %} href="{% querystring category=None page=None %}#archive">全部分类</a>
+    {% for c in categories %}<a class="chip" {% if category == c.name %}aria-current="true"{% endif %} href="{% querystring category=c.name page=None %}#archive">{{ c.name }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% if tags or tag %}
+  <nav class="facets" aria-label="文章标签">
+    <a class="chip" {% if not tag %}aria-current="true"{% endif %} href="{% querystring tag=None page=None %}#archive">全部标签</a>
+    {% for t in tags %}<a class="chip" {% if tag == t.name %}aria-current="true"{% endif %} href="{% querystring tag=t.name page=None %}#archive">#{{ t.name }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  <div class="card timeline">
     {% for entry in page %}
-      <article class="card"><h3><a href="{% url 'article' entry.slug %}">{{ entry.title }}</a></h3>
-        <p>{{ entry.summary }}</p><time datetime="{{ entry.updated_at|date:'c' }}">更新于 {{ entry.updated_at|date:"Y-m-d" }}</time>
+      {% ifchanged entry.year %}<div class="year"><strong>{{ entry.year }}</strong><span>{{ entry.year_total }} 篇文章 · 按更新日期</span></div>{% endifchanged %}
+      <article class="row">
+        <time datetime="{{ entry.updated_at|date:'c' }}">{{ entry.updated_at|date:"m-d" }}</time>
+        <h3><a href="{% url 'article' entry.slug %}">{{ entry.title }}</a></h3>
+        {% include "dose/labels.html" %}
       </article>
-    {% empty %}<p class="empty">{% if q %}没有找到相关文章。{% else %}目前还没有已发布的百科文章。{% endif %}</p>{% endfor %}
+    {% empty %}<p>{% if q or category or tag %}没有匹配的文章，请调整筛选条件。{% else %}目前还没有已发布的百科文章。{% endif %}</p>{% endfor %}
   </div>
   {% include "dose/pagination.html" %}
 </section>
 {% endblock %}
-

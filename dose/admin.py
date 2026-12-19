@@ -1,14 +1,20 @@
 from django.contrib import admin
 
-from .models import Article, Invitation, RegistrationPolicy, Reply, Topic
+from .models import Article, Category, Tag, Invitation, RegistrationPolicy, Reply, Topic
 
 admin.site.site_header = "MyDose 管理后台"
 
 
+@admin.register(Category, Tag)
+class TaxonomyAdmin(admin.ModelAdmin):
+    search_fields = ("name",)
+
+
 @admin.register(Article)
 class ArticleAdmin(admin.ModelAdmin):
-    list_display = ("title", "published", "updated_at")
-    list_filter = ("published",)
+    list_display = ("title", "category", "published", "updated_at")
+    list_filter = ("published", "category", "tags")
+    filter_horizontal = ("tags",)
     search_fields = ("title", "summary")
     prepopulated_fields = {"slug": ("title",)}
 

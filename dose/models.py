@@ -10,7 +10,32 @@ def invite_code():
     return secrets.token_urlsafe(24)
 
 
+class Category(models.Model):
+    name = models.CharField("分类名称", max_length=60, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name = verbose_name_plural = "文章分类"
+
+    def __str__(self):
+        return self.name
+
+
+class Tag(models.Model):
+    name = models.CharField("标签名称", max_length=40, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name = verbose_name_plural = "文章标签"
+
+    def __str__(self):
+        return self.name
+
+
 class Article(models.Model):
+    category = models.ForeignKey(Category, verbose_name="分类", blank=True, null=True,
+                                 on_delete=models.SET_NULL)
+    tags = models.ManyToManyField(Tag, verbose_name="标签", blank=True)
     title = models.CharField("标题", max_length=160)
     slug = models.SlugField("网址标识", max_length=100, unique=True)
     summary = models.CharField("摘要", max_length=280)
