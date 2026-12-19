@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load static staff %}
+{% block title %}{{ title }} · 药物百科管理{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'dose/staff.css' %}?v=1">{% endblock %}
+{% block branding %}<a id="site-name" href="{% url 'admin:index' %}">药物百科管理</a>{% endblock %}
+{% block userlinks %}<a href="/">返回前台</a>　<a href="{% url 'admin:password_change' %}">修改密码</a>　<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">退出登录</button></form>{% endblock %}
+{% block nav-sidebar %}
+{% if has_permission %}
+<nav class="staff-menu" aria-label="管理导航">
+  <details open>
+    <summary>管理导航</summary>
+    <a href="{% url 'admin:index' %}" {% if request.path == '/admin/' %}aria-current="page"{% endif %}>管理概览</a>
+    {% staff_sections available_apps as sections %}
+    {% for name, items in sections %}
+      <h2>{{ name }}</h2>
+      {% for item in items %}
+        <a href="{% firstof item.admin_url item.add_url %}" {% if item.admin_url and item.admin_url in request.path %}aria-current="page"{% endif %}>{{ item.name }}</a>
+      {% endfor %}
+    {% endfor %}
+  </details>
+</nav>
+<script>if(matchMedia('(max-width: 850px)').matches)document.querySelector('.staff-menu details').open=false;</script>
+{% endif %}
+{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">管理概览</a>{% if opts %} › {{ opts.verbose_name_plural }}{% endif %}</div>{% endblock %}
+

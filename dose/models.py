@@ -53,30 +53,33 @@ class Article(models.Model):
 
 
 class Topic(models.Model):
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name="作者", on_delete=models.PROTECT)
     title = models.CharField("标题", max_length=160)
     body = models.TextField("内容", max_length=10_000)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField("发布时间", auto_now_add=True)
     hidden = models.BooleanField("隐藏", default=False)
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name_plural = "讨论主题"
+        verbose_name = verbose_name_plural = "讨论主题"
 
     def __str__(self):
         return self.title
 
 
 class Reply(models.Model):
-    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="replies")
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    topic = models.ForeignKey(Topic, verbose_name="所属主题", on_delete=models.CASCADE, related_name="replies")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name="作者", on_delete=models.PROTECT)
     body = models.TextField("回复内容", max_length=5000)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField("发布时间", auto_now_add=True)
     hidden = models.BooleanField("隐藏", default=False)
 
     class Meta:
         ordering = ["created_at"]
-        verbose_name_plural = "讨论回复"
+        verbose_name = verbose_name_plural = "讨论回复"
+
+    def __str__(self):
+        return self.body[:36]
 
 
 class Dose(models.Model):
@@ -103,7 +106,10 @@ class RegistrationPolicy(models.Model):
         return cls.objects.filter(pk=1).first() or cls(pk=1)
 
     class Meta:
-        verbose_name_plural = "注册设置"
+        verbose_name = verbose_name_plural = "注册设置"
+
+    def __str__(self):
+        return "仅限邀请" if self.invite_required else "开放注册"
 
 
 class Invitation(models.Model):
@@ -120,4 +126,7 @@ class Invitation(models.Model):
         )
 
     class Meta:
-        verbose_name_plural = "邀请码"
+        verbose_name = verbose_name_plural = "邀请码"
+
+    def __str__(self):
+        return self.code

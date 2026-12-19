@@ -2,7 +2,11 @@ from django.contrib import admin
 
 from .models import Article, Category, Tag, Invitation, RegistrationPolicy, Reply, Topic
 
-admin.site.site_header = "MyDose 管理后台"
+admin.site.site_header = "管理后台"
+admin.site.site_title = "药物百科管理"
+admin.site.index_title = "管理概览"
+admin.site.enable_nav_sidebar = True
+
 
 
 @admin.register(Category, Tag)
@@ -53,3 +57,4 @@ class RegistrationPolicyAdmin(admin.ModelAdmin):
     def save_model(self, request, obj, form, change):
         obj.pk = 1
         super().save_model(request, obj, form, change)
+

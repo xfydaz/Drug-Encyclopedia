@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% load staff %}
+{% block content %}
+{% staff_sections available_apps as sections %}
+<div class="overview">
+{% for name, items in sections %}
+<section>
+  <h2>{{ name }}</h2>
+  {% for item in items %}
+  <div class="staff-row">
+    {% if item.admin_url %}<a href="{{ item.admin_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}
+    {% if item.add_url %}<a class="create" href="{{ item.add_url }}">＋ 新增{{ item.name }}</a>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% empty %}<p>当前账号尚未分配管理权限。</p>{% endfor %}
+</div>
+{% endblock %}
