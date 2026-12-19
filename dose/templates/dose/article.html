@@ -1,0 +1,10 @@
+{% extends "dose/base.html" %}
+{% block title %}{{ entry.title }}{% endblock %}
+{% block content %}
+<article class="reading section">
+  <a class="back" href="{% url 'home' %}">← 药物百科</a>
+  <h1>{{ entry.title }}</h1><p class="lead">{{ entry.summary }}</p>
+  <time datetime="{{ entry.updated_at|date:'c' }}">更新于 {{ entry.updated_at|date:"Y-m-d" }}</time>
+  <div class="markdown">{{ html }}</div>
+</article>
+{% endblock %}

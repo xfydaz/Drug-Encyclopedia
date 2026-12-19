@@ -1,0 +1,16 @@
+{% extends "dose/base.html" %}
+{% block title %}讨论区{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-heading"><div><h1>讨论区</h1><p class="lead">交流用药相关问题，请避免公开个人身份和病历信息。</p></div>
+  <a class="button" href="{% url 'new_topic' %}">发布讨论</a></div>
+  <div class="cards">
+    {% for item in page %}
+    <article class="card"><h3><a href="{% url 'topic' item.pk %}">{{ item.title }}</a></h3>
+      <p>{{ item.body|truncatechars:120 }}</p><span class="meta">{{ item.author.username }} · {{ item.created_at|date:"Y-m-d H:i" }}</span>
+    </article>
+    {% empty %}<p class="empty">还没有讨论。</p>{% endfor %}
+  </div>
+  {% include "dose/pagination.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}药物百科{% endblock %} · MyDose</title>
+  <link rel="stylesheet" href="{% static 'dose/site.css' %}">
+</head>
+<body>
+  <header class="site-header"><div class="shell nav">
+    <a class="brand" href="{% url 'home' %}"><span aria-hidden="true">+</span> MyDose</a>
+    <nav aria-label="主导航">
+      <a {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'article' %}aria-current="page"{% endif %} href="{% url 'home' %}">药物百科</a>
+      <a {% if request.resolver_match.url_name == 'forum' or request.resolver_match.url_name == 'topic' or request.resolver_match.url_name == 'new_topic' %}aria-current="page"{% endif %} href="{% url 'forum' %}">讨论区</a>
+      <a {% if request.resolver_match.url_name == 'records' %}aria-current="page"{% endif %} href="{% url 'records' %}">用药记录</a>
+    </nav>
+    <div class="account">
+    {% if user.is_authenticated %}
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}">后台</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet" type="submit">退出</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">登录</a><a class="button small" href="{% url 'register' %}">注册</a>
+    {% endif %}
+    </div>
+  </div></header>
+  <main class="shell">
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer"><strong>MyDose</strong><span>百科和讨论内容仅供参考。用药决定请咨询医生或药师。</span></footer>
+</body>
+</html>

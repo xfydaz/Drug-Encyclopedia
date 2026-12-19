@@ -1,0 +1,132 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import F, Q
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.utils.safestring import mark_safe
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
+from markdown_it import MarkdownIt
+
+from .forms import DoseForm, RegisterForm, ReplyForm, TopicForm
+from .models import Article, Dose, Invitation, RegistrationPolicy, Topic
+
+markdown = MarkdownIt("commonmark", {"html": False}).disable("image")
+
+
+def paginate(request, queryset):
+    return Paginator(queryset, 20).get_page(request.GET.get("page"))
+
+
+def home(request):
+    query = request.GET.get("q", "").strip()[:120]
+    articles = Article.objects.filter(published=True)
+    if query:
+        articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query))
+    return render(request, "dose/home.html", {"page": paginate(request, articles), "q": query})
+
+
+def article(request, slug):
+    entry = get_object_or_404(Article, slug=slug, published=True)
+    return render(request, "dose/article.html", {"entry": entry, "html": mark_safe(markdown.render(entry.body))})
+
+
+def forum(request):
+    topics = Topic.objects.filter(hidden=False).select_related("author")
+    return render(request, "dose/forum.html", {"page": paginate(request, topics)})
+
+
+@login_required
+def new_topic(request):
+    form = TopicForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        item = form.save(commit=False)
+        item.author = request.user
+        item.save()
+        return redirect("topic", pk=item.pk)
+    return render(request, "dose/form.html", {"form": form, "heading": "发布讨论", "action": "发布讨论"})
+
+
+def topic(request, pk):
+    item = get_object_or_404(Topic.objects.select_related("author"), pk=pk, hidden=False)
+    form = ReplyForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST":
+        if not request.user.is_authenticated:
+            from django.contrib.auth.views import redirect_to_login
+            return redirect_to_login(request.path)
+        if form.is_valid():
+            reply = form.save(commit=False)
+            reply.topic = item
+            reply.author = request.user
+            reply.save()
+            return redirect("topic", pk=pk)
+    replies = item.replies.filter(hidden=False).select_related("author")
+    return render(request, "dose/topic.html", {"item": item, "page": paginate(request, replies), "form": form})
+
+
+@never_cache
+def register(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+    policy = RegistrationPolicy.current()
+    form = RegisterForm(request.POST if request.method == "POST" else None)
+    form.fields["code"].required = policy.invite_required
+    if form.is_valid():
+        with transaction.atomic():
+            code = form.cleaned_data["code"]
+            required = RegistrationPolicy.current().invite_required
+            if required or code:
+                used = Invitation.available().filter(code=code).update(uses=F("uses") + 1)
+                if used != 1:
+                    form.add_error("code", "邀请码无效、已过期或没有剩余使用次数。")
+            if not form.errors:
+                if form._meta.model.objects.filter(username=form.cleaned_data["username"]).exists():
+                    form.add_error("username", "该用户名已被使用。")
+                    transaction.set_rollback(True)
+                else:
+                    user = form.save()
+        if not form.errors:
+            login(request, user)
+            return redirect("home")
+    return render(request, "dose/register.html", {"form": form, "required": policy.invite_required})
+
+
+@never_cache
+@login_required
+def records(request):
+    entries = Dose.objects.filter(user=request.user)
+    form = DoseForm(request.POST if request.method == "POST" else None,
+                    initial={"taken_at": timezone.localtime().replace(second=0, microsecond=0)})
+    if form.is_valid():
+        entry = form.save(commit=False)
+        entry.user = request.user
+        entry.save()
+        messages.success(request, "已保存用药记录。")
+        return redirect("records")
+    choices = list(entries.order_by("medicine", "unit").values_list("medicine", "unit").distinct())
+    selected = choices[0] if choices else None
+    requested = (request.GET.get("medicine"), request.GET.get("unit"))
+    if requested in choices:
+        selected = requested
+    points = []
+    if selected:
+        series = entries.filter(medicine=selected[0], unit=selected[1])
+        for entry in reversed(list(series[:90])):
+            points.append({"time": entry.taken_at.isoformat(), "amount": float(entry.amount)})
+    return render(request, "dose/records.html", {
+        "form": form, "page": paginate(request, entries), "choices": choices, "selected": selected,
+        "points": points, "zone": timezone.get_current_timezone_name(),
+    })
+
+
+@never_cache
+@login_required
+@require_POST
+def delete_record(request, pk):
+    get_object_or_404(Dose, pk=pk, user=request.user).delete()
+    messages.success(request, "已删除用药记录。")
+    return redirect("records")

@@ -1,0 +1,7 @@
+{% extends "dose/base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="reading section"><h1>{{ heading }}</h1>
+  <form method="post" class="fields card">{% csrf_token %}{{ form.as_div }}<button type="submit">{{ action }}</button></form>
+</section>
+{% endblock %}

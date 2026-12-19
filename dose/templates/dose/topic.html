@@ -1,0 +1,17 @@
+{% extends "dose/base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<section class="reading section">
+  <a class="back" href="{% url 'forum' %}">← 讨论区</a>
+  <h1>{{ item.title }}</h1><p class="meta">{{ item.author.username }} · {{ item.created_at|date:"Y-m-d H:i" }}</p>
+  <p class="plain-text">{{ item.body }}</p>
+  <h2>回复</h2>
+  {% for reply in page %}
+    <article class="card reply"><p class="meta">{{ reply.author.username }} · {{ reply.created_at|date:"Y-m-d H:i" }}</p><p class="plain-text">{{ reply.body }}</p></article>
+  {% empty %}<p class="empty">还没有回复。</p>{% endfor %}
+  {% include "dose/pagination.html" %}
+  {% if user.is_authenticated %}
+    <form method="post" class="fields">{% csrf_token %}{{ form.as_div }}<button type="submit">回复</button></form>
+  {% else %}<p><a href="{% url 'login' %}?next={{ request.path|urlencode }}">登录后回复</a></p>{% endif %}
+</section>
+{% endblock %}

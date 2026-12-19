@@ -1,0 +1,10 @@
+{% extends "dose/base.html" %}
+{% block title %}注册{% endblock %}
+{% block content %}
+<section class="auth section"><h1>创建账号</h1>
+  {% if required %}<p class="lead">本站当前需要邀请码。请联系工作人员获取。</p>{% endif %}
+  <form method="post" class="fields card">{% csrf_token %}{{ form.as_div }}
+    <button type="submit">注册</button><a href="{% url 'login' %}">已有账号，去登录</a>
+  </form>
+</section>
+{% endblock %}

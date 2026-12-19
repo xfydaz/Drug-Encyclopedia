@@ -1,0 +1,36 @@
+{% extends "dose/base.html" %}{% load static %}
+{% block title %}用药记录{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-heading"><div><h1>用药记录</h1><p class="lead">查看自己记录的剂量和时间。记录时区为 {{ zone }}。</p></div>
+  <a href="{% url 'password_change' %}">修改密码</a></div>
+  <div class="record-grid">
+    <div class="card"><h2>剂量曲线</h2>
+      {% if selected %}
+      <form method="get" class="filters">
+        <fieldset><legend>选择药物和单位</legend>
+          {% for medicine, unit in choices %}
+          <a class="chip" {% if medicine == selected.0 and unit == selected.1 %}aria-current="true"{% endif %} href="?medicine={{ medicine|urlencode }}&amp;unit={{ unit|urlencode }}">{{ medicine }} · {{ unit }}</a>
+          {% endfor %}
+        </fieldset>
+      </form>
+      <p class="meta">最近最多 90 条，每个点代表一次用药记录。纵轴单位为 {{ selected.1 }}。曲线不代表血药浓度。</p>
+      {{ points|json_script:"dose-points" }}
+      {{ zone|json_script:"dose-zone" }}
+      <canvas id="dose-chart" data-points="dose-points" data-zone="{{ zone }}" role="img" aria-label="{{ selected.0 }}用药剂量曲线，明细在下方的历史记录中。" height="270"></canvas>
+      <script src="{% static 'dose/chart.js' %}" defer></script>
+      {% else %}<p class="empty">添加第一条用药记录后，这里会显示剂量曲线。</p>{% endif %}
+    </div>
+    <form method="post" class="card fields"><h2>添加记录</h2>{% csrf_token %}{{ form.as_div }}<button type="submit">保存记录</button></form>
+  </div>
+  <h2 class="history">历史记录</h2>
+  {% if page.object_list %}
+  <div class="table-wrap card"><table><thead><tr><th scope="col">时间</th><th scope="col">药物</th><th scope="col">剂量</th><th scope="col">备注</th><th scope="col">操作</th></tr></thead>
+    <tbody>{% for entry in page %}<tr><td>{{ entry.taken_at|date:"Y-m-d H:i" }}</td><td>{{ entry.medicine }}</td><td>{{ entry.amount|floatformat:"-3" }} {{ entry.unit }}</td><td>{{ entry.note|default:"—" }}</td>
+      <td><form method="post" action="{% url 'delete_record' entry.pk %}">{% csrf_token %}<button type="submit" class="quiet danger">删除</button></form></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>{% else %}<p class="empty">目前没有用药记录。</p>{% endif %}
+  {% include "dose/pagination.html" %}
+</section>
+{% endblock %}
+

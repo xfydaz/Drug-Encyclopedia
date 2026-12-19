@@ -1,0 +1,29 @@
+{% extends "dose/base.html" %}
+{% load static %}{% block content %}
+<section class="hero">
+  <div><h1>药物百科</h1>
+  <p>查阅药物资料，参与讨论，整理自己的用药记录。</p>
+  <form method="get" class="search" role="search">
+    <label class="sr-only" for="search">搜索药名和文章标题</label>
+    <input id="search" name="q" type="search" value="{{ q }}" placeholder="药名或文章标题">
+    <button type="submit">搜索</button>
+  </form>
+<div class="hero-actions"><a href="/records/" class="button">＋ 用药记录</a><a href="/forum/" class="button secondary">进入讨论区</a></div></div>
+<div class="hero-chart"><h2>个人剂量曲线</h2><p class="meta">虚构记录示例 · 每次记录的剂量（mg）</p>
+<script type="application/json" id="example">[{"time":"2025-01-01T08:00+08:00","amount":2},{"time":"2025-01-02T09:00+08:00","amount":4},{"time":"2025-01-03T08:00+08:00","amount":3},{"time":"2025-01-04T10:00+08:00","amount":5},{"time":"2025-01-05T08:00+08:00","amount":2}]</script>
+<canvas data-points="example" data-zone="Asia/Shanghai" aria-label="虚构剂量记录示例"></canvas>
+<script src="{% static 'dose/chart.js' %}" defer></script></div>
+</section>
+<section class="section">
+  <h2>{% if q %}搜索结果{% else %}百科文章{% endif %}</h2>
+  <div class="cards">
+    {% for entry in page %}
+      <article class="card"><h3><a href="{% url 'article' entry.slug %}">{{ entry.title }}</a></h3>
+        <p>{{ entry.summary }}</p><time datetime="{{ entry.updated_at|date:'c' }}">更新于 {{ entry.updated_at|date:"Y-m-d" }}</time>
+      </article>
+    {% empty %}<p class="empty">{% if q %}没有找到相关文章。{% else %}目前还没有已发布的百科文章。{% endif %}</p>{% endfor %}
+  </div>
+  {% include "dose/pagination.html" %}
+</section>
+{% endblock %}
+
