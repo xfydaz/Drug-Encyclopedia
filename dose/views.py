@@ -18,7 +18,7 @@ from markdown_it import MarkdownIt
 from .forms import DoseForm, RegisterForm, ReplyForm, TopicForm
 from .models import ArticleSettings, Article, Category, Tag, Dose, Invitation, RegistrationPolicy, Topic
 
-markdown = MarkdownIt("commonmark", {"html": False}).disable("image")
+markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
 def paginate(request, queryset):
@@ -69,9 +69,23 @@ def article(request, slug):
     entry = get_object_or_404(Article, slug=slug, published=True)
     config = ArticleSettings.objects.filter(pk=1).first() or ArticleSettings()
     others = Article.objects.filter(published=True).exclude(pk=entry.pk)
+    tokens = markdown.parse(entry.body)
+    toc = []
+    size = 0
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open":
+            anchor = f"section-{len(toc) + 1}"
+            token.attrSet("id", anchor)
+            toc.append((anchor, tokens[index + 1].content, token.tag))
+        if token.type == "inline":
+            size += sum(len("".join(child.content.split())) for child in token.children or []
+                        if child.type in ("text", "code_inline"))
     context = {
+        "toc": toc, "wordcount": size, "minutes": max(1, (size + 399) // 400),
+        "announcement": mark_safe(markdown.render(config.announcement)),
+        "public_tags": Tag.objects.filter(article__published=True).distinct()[:24],
         "entry": entry, "config": config, "url": request.build_absolute_uri(request.path),
-        "html": mark_safe(markdown.render(entry.body)),
+        "html": mark_safe(markdown.renderer.render(tokens, markdown.options, {})),
         "notice": mark_safe(markdown.render(config.disclaimer)),
         "contact": mark_safe(markdown.render(config.contact)),
     }

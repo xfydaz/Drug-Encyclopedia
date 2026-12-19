@@ -1,14 +1,14 @@
 {% extends "admin/base.html" %}
 {% load static staff %}
 {% block title %}{{ title }} · 药物百科管理{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'dose/staff.css' %}?v=1">{% endblock %}
+{% block extrahead %}{{ block.super }}<script defer src="{% static 'dose/staff.js' %}?v=7"></script>{% endblock %}{% block extrastyle %}<link rel="stylesheet" href="{% static 'dose/theme.css' %}">{{ block.super }}<link rel="stylesheet" href="{% static 'dose/staff.css' %}?v=7">{% endblock %}
 {% block branding %}<a id="site-name" href="{% url 'admin:index' %}">药物百科管理</a>{% endblock %}
 {% block userlinks %}<a href="/">返回前台</a>　<a href="{% url 'admin:password_change' %}">修改密码</a>　<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">退出登录</button></form>{% endblock %}
 {% block nav-sidebar %}
 {% if has_permission %}
 <nav class="staff-menu" aria-label="管理导航">
   <details open>
-    <summary>管理导航</summary>
+    <summary>管理导航</summary><input id="menu-search" type="search" aria-label="搜索菜单" placeholder="搜索菜单">
     <a href="{% url 'admin:index' %}" {% if request.path == '/admin/' %}aria-current="page"{% endif %}>管理概览</a>
     {% staff_sections available_apps as sections %}
     {% for name, items in sections %}
@@ -23,4 +23,5 @@
 {% endif %}
 {% endblock %}
 {% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">管理概览</a>{% if opts %} › {{ opts.verbose_name_plural }}{% endif %}</div>{% endblock %}
+
 

@@ -4,7 +4,12 @@ from django.urls import path
 
 from dose import views
 
+from dose import images
+
 urlpatterns = [
+    path("editor/upload/", images.upload),
+    path("editor/preview/", images.preview),
+    path("illustrations/<uuid:key>/", images.illustration),
     path("", views.home, name="home"),
     path("wiki/<slug:slug>/", views.article, name="article"),
     path("forum/", views.forum, name="forum"),

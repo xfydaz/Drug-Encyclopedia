@@ -1,7 +1,13 @@
 {% extends "dose/base.html" %}
 {% block title %}{{ entry.title }}{% endblock %}
 {% block content %}
-<article class="reading section">
+<div class="reading-layout"><aside class="reader-side">
+<section class="card"><h2>MyDose 药物百科</h2><p>{{ config.site_intro }}</p><a href="/#archive">浏览文章归档 →</a></section>
+{% if announcement %}<section class="card"><h2>站点公告</h2>{{ announcement }}</section>{% endif %}
+<section class="card"><h2>标签</h2>{% for t in public_tags %}<a class="chip" href="/?tag={{ t.name|urlencode }}#archive">#{{ t.name }}</a>{% endfor %}</section>
+{% if toc %}<details open class="card toc" id="toc"><summary>文章目录</summary><nav aria-label="文章目录">{% for anchor,label,level in toc %}<a class="{{ level }}" href="#{{ anchor }}">{{ label }}</a>{% endfor %}</nav></details>{% endif %}
+</aside><article class="reading section article-panel" id="article-top">
+<p class="meta">正文约 {{ wordcount }} 字 · 阅读约 {{ minutes }} 分钟</p>
   <a class="back" href="{% url 'home' %}">← 药物百科</a>
   <h1>{{ entry.title }}</h1><p class="lead">{{ entry.summary }}</p>
   <time datetime="{{ entry.updated_at|date:'c' }}">更新于 {{ entry.updated_at|date:"Y-m-d" }}</time>
@@ -10,6 +16,6 @@
   {% if entry.mechanism %}<h2>药理机制</h2><p>{{ entry.mechanism }}</p>{% endif %}
   {% if entry.source %}<a href="{{ entry.source }}">{{ entry.source_label|default:"查阅来源" }} ↗</a>{% endif %}
   <div class="markdown">{{ html }}</div>
-{% include "dose/footer.html" %}</article>
+{% include "dose/footer.html" %}</article></div><nav class="jump" aria-label="阅读导航">{% if toc %}<a href="#toc" onclick="document.getElementById('toc').open=true">目录</a>{% endif %}<a href="#article-top">回到开头</a></nav>
 {% endblock %}
 

@@ -1,4 +1,4 @@
 <div class="labels">
-  {% if entry.category %}<a href="/?category={{ entry.category.name|urlencode }}#archive">{{ entry.category }}</a>{% endif %}
+  {% if entry.category %}<a class="column-link" href="/?category={{ entry.category.name|urlencode }}#archive">{{ entry.category }}</a>{% endif %}
   {% for t in entry.tags.all %}<a href="/?tag={{ t.name|urlencode }}#archive">#{{ t }}</a>{% endfor %}
 </div>

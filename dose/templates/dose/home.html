@@ -21,14 +21,14 @@
     {% if section or category or tag or q %}<a href="/#archive">清除筛选</a>{% endif %}
   </div>
   {% if categories or category %}
-  <nav class="facets" aria-label="文章分类">
+  <nav class="facets columns" aria-label="文章分类"><strong>分类</strong>
     <a class="chip" {% if not category %}aria-current="true"{% endif %} href="{% querystring category=None page=None %}#archive">全部分类</a>
     {% for c in categories %}<a class="chip" {% if category == c.name %}aria-current="true"{% endif %} href="{% querystring category=c.name page=None %}#archive">{{ c.name }}</a>{% endfor %}
   </nav>
   {% endif %}
   {% if tags or tag %}
-  <nav class="facets" aria-label="文章标签">
-    <a class="chip" {% if not tag %}aria-current="true"{% endif %} href="{% querystring tag=None page=None %}#archive">全部标签</a>
+  <nav class="facets topics" aria-label="文章标签"><strong>标签</strong>
+    <a class="chip" {% if not tag %}aria-current="true"{% endif %} href="{% querystring tag=None page=None %}#archive">全部</a>
     {% for t in tags %}<a class="chip" {% if tag == t.name %}aria-current="true"{% endif %} href="{% querystring tag=t.name page=None %}#archive">#{{ t.name }}</a>{% endfor %}
   </nav>
   {% endif %}

@@ -33,6 +33,8 @@ class Tag(models.Model):
 
 
 class ArticleSettings(models.Model):
+    site_intro = models.CharField("站点介绍", max_length=200, default="查阅药物资料，浏览分类与讨论。", blank=True)
+    announcement = models.TextField("文章侧栏公告（支持 Markdown，留空隐藏）", default="百科已支持按药名、CAS 号和分子式检索。", blank=True)
     disclaimer = models.TextField("免责声明（支持 Markdown）", blank=True,
         default="本文供学习与查阅，不能替代医生或药师的个体化建议。请勿仅凭文章内容自行开始、调整或停止用药。")
     contact = models.TextField("联系方式与纠错说明（支持 Markdown）", blank=True)

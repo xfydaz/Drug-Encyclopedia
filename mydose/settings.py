@@ -64,3 +64,4 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_REFERRER_POLICY = "same-origin"
+MEDIA_ROOT = database.parent / "illustrations"

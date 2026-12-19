@@ -2,6 +2,20 @@
 {% load staff %}
 {% block content %}
 {% staff_sections available_apps as sections %}
+{% dashboard request as stats %}
+<div class="quick">
+{% if perms.dose.add_article %}<a href="{% url 'admin:dose_article_add' %}">＋ 写文章</a>{% endif %}
+{% if perms.dose.add_invitation %}<a href="{% url 'admin:dose_invitation_add' %}">生成邀请码</a>{% endif %}
+{% if user.is_superuser %}<a href="{% url 'admin:auth_user_changelist' %}">分配角色</a>{% endif %}
+</div>
+<div class="metrics">{% for label,count,path in stats.metrics %}<a href="/admin/{{ path }}">{{ label }}<strong>{{ count }}</strong></a>{% endfor %}</div>
+{% if stats.charts %}
+<div class="quick periods"><a href="?days=7" aria-current="{% if stats.days == 7 %}true{% endif %}">近 7 天</a><a href="?days=30" aria-current="{% if stats.days == 30 %}true{% endif %}">近 30 天</a></div>
+<div class="overview charts">{% for label,total,points in stats.charts %}
+<section><h2>{{ label }} · {{ total }}</h2>
+<div class="bars">{% for date,count,height in points %}<span title="{{ date|date:'m-d' }} · {{ count }}" style="height:{{ height|floatformat:'0u' }}%">{% if stats.days == 7 %}<b>{{ count }}</b>{% endif %}</span>{% endfor %}</div>
+<div class="dates"><span>{{ points.0.0|date:"m-d" }}</span><span>今天</span></div></section>{% endfor %}</div>
+{% endif %}
 <div class="overview">
 {% for name, items in sections %}
 <section>
@@ -16,3 +30,4 @@
 {% empty %}<p>当前账号尚未分配管理权限。</p>{% endfor %}
 </div>
 {% endblock %}
+

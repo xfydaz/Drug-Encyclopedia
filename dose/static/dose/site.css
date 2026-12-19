@@ -55,3 +55,20 @@ body{overflow-wrap:anywhere}.hero>*,.fields>*,.record-grid>*,fieldset,.search{mi
 .suggest{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .suggest small{white-space:nowrap}
 @media(max-width:760px){.portals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.portals a{padding:12px;font-size:15px}.portals small{font-size:12px}.explore{margin:12px 0;padding:12px}}
+.columns .chip,.labels .column-link{display:inline-flex;align-items:center;min-height:34px;padding:3px 12px;background:#15394a;border:1px solid #2c6071;color:#a4eef2;border-radius:8px;font-size:.9rem}
+.columns .chip[aria-current]{background:var(--accent);color:#08212b}
+.facets strong{min-width:42px;font-size:.92rem}
+.topics .chip{border:0;background:none;color:#a6bedd;border-radius:5px}
+.topics .chip[aria-current]{background:#233857;color:#d6e8ff}
+.labels a:not(.column-link){color:#a7c5eb}
+.markdown img,.footnote img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:12px}
+.reading-layout{display:grid;grid-template-columns:minmax(200px,255px) minmax(0,1fr);gap:22px;margin:24px 0;align-items:start}
+.reader-side{display:grid;gap:14px;min-width:0}
+.reader-side h2,.toc summary{font-size:1.05rem;font-weight:700;margin:0 0 10px}
+.reader-side .card{padding:16px}.toc summary{cursor:pointer}
+.toc a{display:block;padding:6px 8px;border-left:2px solid var(--line)}
+.toc :is(.h3,.h4,.h5,.h6){padding-left:20px}
+.article-panel{min-width:0;max-width:none;margin:0;padding:clamp(16px,3vw,36px);background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.markdown table{display:block;overflow-x:auto}.markdown th{background:#193849}.markdown blockquote{border-left:3px solid var(--accent);margin:16px 0;padding:8px 16px}
+.jump{display:flex;justify-content:flex-end;gap:16px;margin-bottom:20px}
+@media(max-width:760px){.reading-layout{grid-template-columns:minmax(0,1fr);gap:12px}.reader-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reader-side .card{padding:12px}.reader-side .toc{grid-column:1/-1}.reader-side section:has(.chip){grid-column:1/-1}.toc nav{max-height:30vh;overflow:auto}.reader-side .chip{font-size:.8rem}}

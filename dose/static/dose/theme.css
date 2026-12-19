@@ -1,0 +1,6 @@
+:root,html[data-theme] {
+  --bg:#09131e; --surface:#102132; --line:#244053; --text:#edf6fb; --muted:#a4bdcd; --accent:#70dbdf;
+  --body-bg:var(--bg); --body-fg:var(--text); --body-quiet-color:var(--muted); --link-fg:var(--accent);
+  --header-bg:#0d1c2a; --darkened-bg:var(--surface); --hairline-color:var(--line); --border-color:var(--line);
+}
+.site-header,body #header,body .staff-menu{background:#0d1c2a}
