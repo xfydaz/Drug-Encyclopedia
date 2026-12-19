@@ -28,7 +28,7 @@ def paginate(request, queryset):
 def home(request):
     query = request.GET.get("q", "").strip()[:120]
     articles = Article.objects.filter(published=True)
-    sections = {"drugs": "药物数据库", "chemistry": "化学物质", "mechanism": "药理机制", "sources": "文献资料"}
+    sections = {"drugs": "药物数据库", "chemistry": "化学物质", "mechanism": "药理机制"}
     section = request.GET.get("section", "")
     if section == "drugs":
         articles = articles.filter(tags__name="药物简介")
@@ -36,15 +36,13 @@ def home(request):
         articles = articles.exclude(cas="", formula="")
     elif section == "mechanism":
         articles = articles.exclude(mechanism="")
-    elif section == "sources":
-        articles = articles.exclude(source="")
     else:
         section = ""
     if query:
         articles = articles.filter(Q(title__icontains=query) | Q(summary__icontains=query) | Q(aliases__icontains=query) |
                                    Q(slug__icontains=query) | Q(cas__icontains=query) |
                                    Q(formula__icontains=query.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))) |
-                                   Q(mechanism__icontains=query) | Q(source_label__icontains=query))
+                                   Q(mechanism__icontains=query))
     category = request.GET.get("category", "")[:60]
     tag = request.GET.get("tag", "")[:40]
     if category:

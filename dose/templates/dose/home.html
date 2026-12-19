@@ -13,7 +13,6 @@
     <a href="/?section=drugs#archive"><i class="pill"></i>药物数据库<small>药物名称与用途</small></a>
     <a href="/?section=chemistry#archive"><i>⚛</i>化学物质<small>登记号与分子式</small></a>
     <a href="/?section=mechanism#archive"><i>⌬</i>药理机制<small>作用靶点与机制</small></a>
-    <a href="/?section=sources#archive"><i>▤</i>文献资料<small>查阅原始来源</small></a>
   </nav>
 </section>
 <section id="archive" class="section">
@@ -39,7 +38,6 @@
     <div><h3><a href="{% url 'article' entry.slug %}">{{ entry.title }}</a></h3>
     <p class="meta">{{ entry.published_on|default:entry.updated_at|date:"Y-m-d" }} · {{ entry.category|default:"未分类" }} · {{ entry.text_size }} 字</p>
     <p class="teaser">{% if section == "chemistry" %}CAS {{ entry.cas }} · {{ entry.formula }}{% elif section == "mechanism" %}{{ entry.mechanism }}{% else %}{{ entry.summary }}{% endif %}</p>
-    {% if section == "sources" and entry.source %}<a href="{{ entry.source }}">{{ entry.source_label }} ↗</a>{% endif %}
     {% include "dose/labels.html" %}</div>
     <a class="tile-edge" href="{% url 'article' entry.slug %}" aria-label="阅读{{ entry.title }}">{% if entry.cover %}<img loading="lazy" src="/illustrations/{{ entry.cover }}/" alt="">{% else %}›{% endif %}</a>
   </article>{% empty %}<p class="empty">没有匹配的文章。</p>{% endfor %}</div>
@@ -52,7 +50,6 @@
         {% include "dose/labels.html" %}
         {% if section == "chemistry" %}<p class="detail">CAS {{ entry.cas }} · {{ entry.formula }}</p>
         {% elif section == "mechanism" %}<p class="detail">{{ entry.mechanism }}</p>
-        {% elif section == "sources" %}<p class="detail"><a href="{{ entry.source }}">{{ entry.source_label|default:"查看资料" }} ↗</a></p>
         {% elif section == "drugs" %}<p class="detail">{{ entry.summary }}</p>{% endif %}
       </article>
     {% empty %}<p>{% if q or category or tag %}没有匹配的文章，请调整筛选条件。{% else %}目前还没有已发布的百科文章。{% endif %}</p>{% endfor %}

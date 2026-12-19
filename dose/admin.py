@@ -59,7 +59,6 @@ class ArticleAdmin(admin.ModelAdmin):
         ("文章内容", {"fields": ("title", "slug", "category", "tags", "summary", "cover", "body", "references")}),
         ("分类与发布", {"fields": ("published", "published_on", "credit")}),
         ("药物资料", {"classes": ("collapse",), "fields": ("aliases", "cas", "formula", "mechanism")}),
-        ("参考文献", {"classes": ("collapse",), "fields": ("source_label", "source")}),
     )
     search_fields = ("title", "summary")
 

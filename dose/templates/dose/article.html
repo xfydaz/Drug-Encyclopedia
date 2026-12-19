@@ -14,7 +14,6 @@
   {% include "dose/labels.html" %}
   {% if entry.cas or entry.formula %}<p>CAS {{ entry.cas }} · {{ entry.formula }}（母体化合物）</p>{% endif %}
   {% if entry.mechanism %}<h2>药理机制</h2><p>{{ entry.mechanism }}</p>{% endif %}
-  {% if entry.source %}<a href="{{ entry.source }}">{{ entry.source_label|default:"查阅来源" }} ↗</a>{% endif %}
   <div class="markdown">{{ html }}</div>
 {% include "dose/footer.html" %}</article></div><nav class="jump" aria-label="阅读导航">{% if toc %}<a href="#toc" onclick="document.getElementById('toc').open=true">目录</a>{% endif %}<a href="#article-top">回到开头</a></nav>
 {% endblock %}
