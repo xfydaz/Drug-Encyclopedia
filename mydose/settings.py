@@ -26,7 +26,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "dose.middleware.EditorFrameMiddleware",
 ]
 ROOT_URLCONF = "mydose.urls"
 TEMPLATES = [{
@@ -65,3 +65,4 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_REFERRER_POLICY = "same-origin"
 MEDIA_ROOT = database.parent / "illustrations"
+

@@ -12,7 +12,7 @@ class ArchiveTests(TestCase):
                                           published=index != 0, category=category)
             item.tags.add(tag)
         Article.objects.create(title="其它", slug="other", published=True)
-        result = self.client.get("/", {"category": "药理", "tag": "A+B", "page": 2})
+        result = self.client.get("/", {"category": "药理", "tag": "A+B", "page": 2, "layout": "archive"})
         self.assertContains(result, "21 篇文章")
         self.assertContains(result, "文章1</a>")
         self.assertNotContains(result, "文章0</a>")
@@ -57,3 +57,4 @@ class StaffTests(TestCase):
         response = self.client.get("/wiki/memantine/")
         self.assertContains(response, "<strong>联系编辑</strong>")
         self.assertNotContains(response, "未发布内容")
+

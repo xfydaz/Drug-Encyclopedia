@@ -9,7 +9,7 @@
 </aside><article class="reading section article-panel" id="article-top">
 <p class="meta">正文约 {{ wordcount }} 字 · 阅读约 {{ minutes }} 分钟</p>
   <a class="back" href="{% url 'home' %}">← 药物百科</a>
-  <h1>{{ entry.title }}</h1><p class="lead">{{ entry.summary }}</p>
+  {% if entry.cover %}<img class="article-cover" src="/illustrations/{{ entry.cover }}/" alt="">{% endif %}<h1>{{ entry.title }}</h1><p class="lead">{{ entry.summary }}</p>
   <time datetime="{{ entry.updated_at|date:'c' }}">更新于 {{ entry.updated_at|date:"Y-m-d" }}</time>
   {% include "dose/labels.html" %}
   {% if entry.cas or entry.formula %}<p>CAS {{ entry.cas }} · {{ entry.formula }}（母体化合物）</p>{% endif %}

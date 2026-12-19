@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% load static staff %}
 {% block title %}{{ title }} · 药物百科管理{% endblock %}
-{% block extrahead %}{{ block.super }}<script defer src="{% static 'dose/staff.js' %}?v=7"></script>{% endblock %}{% block extrastyle %}<link rel="stylesheet" href="{% static 'dose/theme.css' %}">{{ block.super }}<link rel="stylesheet" href="{% static 'dose/staff.css' %}?v=7">{% endblock %}
+{% block extrahead %}{{ block.super }}<script defer src="{% static 'dose/staff.js' %}?v=7"></script><script defer src="{% static 'dose/dialog.js' %}?v=1"></script>{% endblock %}{% block extrastyle %}<link rel="stylesheet" href="{% static 'dose/theme.css' %}">{{ block.super }}<link rel="stylesheet" href="{% static 'dose/staff.css' %}?v=10">{% endblock %}
 {% block branding %}<a id="site-name" href="{% url 'admin:index' %}">药物百科管理</a>{% endblock %}
 {% block userlinks %}<a href="/">返回前台</a>　<a href="{% url 'admin:password_change' %}">修改密码</a>　<form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">退出登录</button></form>{% endblock %}
 {% block nav-sidebar %}

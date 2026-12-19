@@ -27,19 +27,42 @@ class TaxonomyAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
+from uuid import uuid4
+from django import forms
+from django.utils.text import slugify
+
+
+class ArticleEditor(forms.ModelForm):
+    slug = forms.SlugField(label="文章地址", max_length=100, required=False,
+                          help_text="留空时自动生成，已有地址可保留。")
+
+    class Meta:
+        model = Article
+        fields = "__all__"
+        widgets = {"summary": forms.Textarea(attrs={"rows": 2}), "cover": forms.HiddenInput()}
+
+    def clean_slug(self):
+        value = self.cleaned_data["slug"]
+        if value:
+            return value
+        base = slugify(self.cleaned_data.get("title", ""))[:75] or "article"
+        return f"{base}-{uuid4().hex[:12]}"
+
+
 @admin.register(Article)
 class ArticleAdmin(admin.ModelAdmin):
     list_display = ("title", "category", "published", "updated_at")
     list_filter = ("published", "category", "tags")
-    autocomplete_fields = ("tags", "category")
+    form = ArticleEditor
+    autocomplete_fields = ("tags", "category", "references")
     fieldsets = (
-        ("文章内容", {"fields": ("title", "summary", "body")}),
-        ("分类与发布", {"fields": ("category", "tags", "slug", "published", "published_on", "credit")}),
+        ("文章内容", {"fields": ("title", "slug", "category", "tags", "summary", "cover", "body", "references")}),
+        ("分类与发布", {"fields": ("published", "published_on", "credit")}),
         ("药物资料", {"classes": ("collapse",), "fields": ("aliases", "cas", "formula", "mechanism")}),
         ("参考文献", {"classes": ("collapse",), "fields": ("source_label", "source")}),
     )
     search_fields = ("title", "summary")
-    prepopulated_fields = {"slug": ("title",)}
+
 
 
 @admin.register(Topic)

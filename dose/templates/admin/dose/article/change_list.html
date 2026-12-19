@@ -1,0 +1,5 @@
+{% extends "admin/change_list.html" %}
+{% block search %}
+<nav class="quick" aria-label="发布状态"><a href="?">全部文章</a><a href="?published__exact=0">草稿</a><a href="?published__exact=1">已发布</a></nav>
+{{ block.super }}
+{% endblock %}

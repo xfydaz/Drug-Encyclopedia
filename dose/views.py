@@ -55,6 +55,7 @@ def home(request):
     articles = articles.select_related("category").prefetch_related("tags").order_by("-updated_at", "-pk")
     page = paginate(request, articles)
     for entry in page:
+        entry.text_size = sum(len(child.content.strip()) for token in markdown.parse(entry.body) if token.type == 'inline' for child in token.children or [] if child.type in ('text','code_inline'))
         entry.year = timezone.localtime(entry.updated_at).year
         entry.year_total = counts.get(entry.year, 0)
     return render(request, "dose/home.html", {
@@ -96,7 +97,8 @@ def article(request, slug):
         matches = Q(tags__in=entry.tags.exclude(name="药物简介"))
         if entry.category_id:
             matches |= Q(category_id=entry.category_id)
-        context["related"] = list(others.filter(matches).distinct()[:5])
+        chosen = list(entry.references.filter(published=True).exclude(pk=entry.pk)[:5])
+        context["related"] = chosen + list(others.filter(matches).exclude(pk__in=[a.pk for a in chosen]).distinct()[:5-len(chosen)])
         if not context["related"]:
             context["related"] = list(others.filter(tags__in=entry.tags.all()).distinct()[:2])
     if config.random:

@@ -32,7 +32,18 @@
     {% for t in tags %}<a class="chip" {% if tag == t.name %}aria-current="true"{% endif %} href="{% querystring tag=t.name page=None %}#archive">#{{ t.name }}</a>{% endfor %}
   </nav>
   {% endif %}
-  <div class="card timeline">
+  <nav class="facets" aria-label="文章视图"><a class="chip" href="{% querystring layout=None %}#archive">文章卡片</a><a class="chip" href="{% querystring layout="archive" %}#archive">年份归档</a></nav>
+  {% if request.GET.layout != "archive" %}
+  <div class="post-grid">
+  {% for entry in page %}<article class="post-tile">
+    <div><h3><a href="{% url 'article' entry.slug %}">{{ entry.title }}</a></h3>
+    <p class="meta">{{ entry.published_on|default:entry.updated_at|date:"Y-m-d" }} · {{ entry.category|default:"未分类" }} · {{ entry.text_size }} 字</p>
+    <p class="teaser">{% if section == "chemistry" %}CAS {{ entry.cas }} · {{ entry.formula }}{% elif section == "mechanism" %}{{ entry.mechanism }}{% else %}{{ entry.summary }}{% endif %}</p>
+    {% if section == "sources" and entry.source %}<a href="{{ entry.source }}">{{ entry.source_label }} ↗</a>{% endif %}
+    {% include "dose/labels.html" %}</div>
+    <a class="tile-edge" href="{% url 'article' entry.slug %}" aria-label="阅读{{ entry.title }}">{% if entry.cover %}<img loading="lazy" src="/illustrations/{{ entry.cover }}/" alt="">{% else %}›{% endif %}</a>
+  </article>{% empty %}<p class="empty">没有匹配的文章。</p>{% endfor %}</div>
+  {% else %}<div class="card timeline">
     {% for entry in page %}
       {% ifchanged entry.year %}<div class="year"><strong>{{ entry.year }}</strong><span>{{ entry.year_total }} 篇文章 · 按更新日期</span></div>{% endifchanged %}
       <article class="row">
@@ -46,6 +57,6 @@
       </article>
     {% empty %}<p>{% if q or category or tag %}没有匹配的文章，请调整筛选条件。{% else %}目前还没有已发布的百科文章。{% endif %}</p>{% endfor %}
   </div>
-  {% include "dose/pagination.html" %}
+  {% endif %}{% include "dose/pagination.html" %}
 </section>
 {% endblock %}
