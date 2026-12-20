@@ -1,0 +1,1 @@
+{"name":"mydose-staff-theme","private":true,"scripts":{"build":"sass --quiet --no-source-map --style=compressed staff.scss ../dose/static/dose/staff-kit.css"},"devDependencies":{"bootstrap":"5.3.3","sass":"1.83.4"}}

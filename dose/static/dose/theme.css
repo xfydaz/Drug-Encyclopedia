@@ -4,3 +4,13 @@
   --header-bg:#0d1c2a; --darkened-bg:var(--surface); --hairline-color:var(--line); --border-color:var(--line);
 }
 .site-header,body #header,body .staff-menu{background:#0d1c2a}
+:root,html[data-theme]{--bg:#0a1526;--surface:#12243c;--line:#304b70;--text:#e7effc;--muted:#afc2df;--accent:#91bcfc}
+.site-header,body #header,body .staff-menu{background:#0e1c32}
+.explore{background:linear-gradient(120deg,#101f37,#162f51)}
+.explore .search,.hero-chart,.preview,.nav nav a[aria-current],.chip[aria-current],.columns .chip,.labels .column-link,.tile-edge,.brand span{background:#1b3658;color:#bcd7ff;border-color:#385c89}
+.portals a{background:#112740;border-color:#2c4b71}.portals a:hover{background:#1a3556;border-color:#73a4e5}
+.portals i{color:#91bcfc}.portals .pill{border-color:#91bcfc;background:linear-gradient(90deg,transparent 45%,#91bcfc 45% 55%,transparent 55%)}
+body:not(.change-form) .shell :is(button,.button){background:#265fae;color:#fff}
+body .shell :is(.quiet,.button.secondary,.drug){background:#182c46;color:#d1e3ff}
+body .shell .drug{background:transparent;color:var(--text)}
+body .shell .danger{color:#ffb8c6}
