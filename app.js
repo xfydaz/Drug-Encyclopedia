@@ -116,6 +116,13 @@ function oralModel(peak,half){
   const c=t=>Math.exp(-k*t)*(-Math.expm1(-(hi-k)*t));
   return t=>c(t)/c(peak);
 }
+// 经皮贴剂示意：吸收至达峰时间，贴敷期间保持平台，取下后按半衰期消除。
+function patchModel(peak,half,duration){
+  const k=Math.LN2/half;
+  const rise=Math.log(100)/peak;
+  const peakValue=1-Math.exp(-rise*peak);
+  return t=>t<=peak?(1-Math.exp(-rise*t))/peakValue:t<=duration?1:Math.exp(-k*(t-duration));
+}
 if($("#clock")){
   const a=entries.find(v=>v.url===$("#entry").dataset.url);
   const hm=d=>d.toTimeString().slice(0,5);
@@ -130,19 +137,25 @@ if($("#clock")){
     const peak=pts?.reduce((p,q)=>p[1]>=q[1]?p:q);
     const avg=v=>v?(v[0]+v[1])/2:0;
     const tp=avg(a.peakRange), half=avg(r);
-    const model=!pts && a.route==="口服" && r && tp ? oralModel(tp,half) : null;
-    const end=pts?pts.at(-1)[0]:model?tp+half*4:r?r[1]*4:a.peakRange[1]*1.3;
+    const oral=!pts && a.route==="口服" && r && tp ? oralModel(tp,half) : null;
+    const patch=!pts && a.route==="经皮" && r && tp && a.patchRange ? patchModel(tp,half,avg(a.patchRange)) : null;
+    const model=oral||patch;
+    const end=pts?pts.at(-1)[0]:patch?avg(a.patchRange)+r[1]*4:model?tp+half*4:r?r[1]*4:a.peakRange[1]*1.3;
     const at=t=>new Date(start.getTime()+t*3600000);
     const time=t=>{
       const d=at(t);
       return date(d)===date(start)?hm(d):pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+hm(d);
     };
     const stats=pts?[["采样点",pts.length+" 个"],["采样最高",peak[1]+" "+esc(a.unit)],["采样峰时",peak[0]+" h"],["末次采样",pts.at(-1)[0]+" h"]]:
-      [["达峰时间",a.peak?fmt(a.peak):"未收录"],["半衰期",a.half?fmt(a.half):"未收录"],["时间起点",hm(start)],["横轴终点",time(end)]];
+      [["达峰时间",a.peak?fmt(a.peak):(a.route&&a.route.includes("静脉")?"立即":"未收录")],["半衰期",a.half?fmt(a.half):"未收录"],["时间起点",hm(start)],["横轴终点",time(end)]];
     $("#metrics").innerHTML=stats.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join("");
     const src=a.curve_source||a.label_source;
-    $("#notes").innerHTML=(fixed?'起点 '+date(start)+' '+hm(start)+' · ':'')+
-      (pts?'实测浓度（'+esc(a.unit)+'）· '+esc(a.condition||"采样记录"):model?'<a href="about.html#model">口服吸收与消除示意 ↗</a> · 相对峰值，非实测或药效':r?'<a href="about.html#model">理论消除示意 ↗</a> · 相对量，非实测或药效':'达峰时间区间 · 非药效')+
+    const modeNote=pts?'实测浓度（'+esc(a.unit)+'）· '+esc(a.condition||"采样记录"):
+      patch?'<a href="about.html#model">经皮贴剂示意 ↗</a> · 达峰后维持，取下后按半衰期消除；相对量，非实测或药效':
+      model?'<a href="about.html#model">口服吸收与消除示意 ↗</a> · 相对峰值，非实测或药效':
+      r&&a.route&&a.route.includes("静脉")?'<a href="about.html#model">静脉给药后理论消除示意 ↗</a> · 给药后立即达峰，相对量，非实测或药效':
+      r?'<a href="about.html#model">理论消除示意 ↗</a> · 相对量，非实测或药效':'达峰时间区间 · 非药效';
+    $("#notes").innerHTML=(fixed?'起点 '+date(start)+' '+hm(start)+' · ':'')+modeNote+
       (src?'　<a href="'+esc(src)+'">数据来源 ↗</a>':'');
     const W=Math.max(176,Math.round($("#graph").getBoundingClientRect().width)), H=W<270?132:160;
     const L=30,R=W-17,B=H-29,T=12;
@@ -179,7 +192,8 @@ if($("#clock")){
     }
     const elapsed=(now-start)/3600000;
     if(fixed&&elapsed>=0&&elapsed<=end)svg+=line(X(elapsed),T,X(elapsed),B,"var(--text)","3 3")+label(Math.min(R-10,Math.max(L+12,X(elapsed))),10,"现在");
-    $("#graph").innerHTML='<svg width="100%" height="'+H+'" role="img" aria-label="'+(pts?"血药浓度实测记录":model?"口服后相对浓度先上升后下降":r?"理论消除相对量":"达峰区间")+'">'+svg+'</svg>';
+    const ariaLabel=pts?"血药浓度实测记录":patch?"经皮贴剂相对浓度示意":model?"口服后相对浓度先上升后下降":r?"理论消除相对量":"达峰区间";
+    $("#graph").innerHTML='<svg width="100%" height="'+H+'" role="img" aria-label="'+ariaLabel+'">'+svg+'</svg>';
   }
   $("#clock").onclick=()=>{$("#timebox").hidden=!$("#timebox").hidden;draw()};
   $("#origin").onchange=()=>{const t=new Date($("#origin").value);fixed=isNaN(t)?null:t;draw()};
