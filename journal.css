@@ -1,0 +1,180 @@
+#diary{max-width:1040px;margin:auto;color:#152948;--fade:#60728c;--hair:#dee8f4;--tint:#eef6ff;--cta:#0068df}
+#diary :is(input,textarea,select,button){font:inherit}
+#diary :is(input:not([type=radio],[type=checkbox]),textarea,select){border:1px solid #d5e1f2;border-radius:10px;padding:10px 12px;background:white;color:inherit;box-sizing:border-box;max-width:100%}
+#diary :is(textarea,input[type=text],input[type=search],input:not([type])){width:100%}
+#diary textarea{resize:vertical;min-height:80px;display:block}
+#diary textarea::placeholder{color:#77869e}
+#diary :is(input,textarea,button,select):focus-visible{outline:2px solid #58a8ff;outline-offset:2px}
+#diary .jbtn,#diary .jghost,#diary .jchip{display:inline-flex;min-height:39px;color:#045cb8;border-radius:24px;background:var(--tint);padding:8px 16px;font-weight:600;font-size:14px;flex:none;white-space:nowrap}
+#diary .jbtn{background:linear-gradient(125deg,#0785fc,#045ad7);color:white;box-shadow:0 4px 10px #0864dd20}
+#diary .jbtn:hover{filter:brightness(.95)}
+#diary .jghost{background:#f1f5fb;color:#2e4464}
+.jtitle,.jrow,.jtoolbar,.jline,.jtabs,.jlinks,.jfoot,.jchips{display:flex;align-items:center;gap:12px}
+.jtitle,.jrow,.jtoolbar{justify-content:space-between}
+.jtitle h1{font-size:30px;margin-bottom:3px}
+#diary small,#diary .jhint,#diary .jempty{color:var(--fade);font-size:13px;font-weight:400}
+#diary h2{font-size:18px}
+.jtitle{padding:4px 0 12px}
+.jtabs{border-bottom:1px solid var(--hair);gap:25px}
+#diary .jtabs button{color:var(--fade);padding:10px 2px;border-bottom:3px solid transparent}
+#diary .jtabs button.jactive{color:var(--cta);font-weight:650;border-color:var(--blue)}
+.jtoolbar{padding:16px 1px}
+#diary .jtoolbar .jghost{min-width:36px;padding:0 9px;font-size:21px}
+#diary .jtoolbar :is(input,select){height:39px;font-size:14px;padding:6px 9px}
+.jlinks,.jchips{flex-wrap:wrap;gap:8px}
+#diary a,.jlinks button,.jtext,#diary .jheart{color:var(--cta);font-weight:500;font-size:14px}
+.jlinks button{min-height:32px;padding:3px 5px}
+.jlinks button:hover,.jlinks button.jactive{background:var(--tint);border-radius:9px}
+.jpanel{padding:20px 24px;margin-bottom:16px;background:#fff}
+.jpanel h2{margin:4px 0}
+.jpanel form,.jpanel details{margin:12px 0 0}
+.jpanel form>label{display:block;margin:12px 0}
+#diary canvas{display:block;width:100%;max-width:100%;margin:8px 0;background:linear-gradient(180deg,#fafdff,white)}
+.jchart .jrow:first-child h2{color:#142c53;font-size:22px}
+.jchart .jrow:first-child{flex-wrap:wrap}
+.jhint{border-bottom:1px solid var(--hair);padding:0 0 14px;margin-bottom:14px}
+.jempty{padding:32px 12px;text-align:center}
+.jempty b{display:block;color:#324e72;font-size:16px}
+.jempty p{margin:5px 0 16px}
+.jitem{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--hair)}
+.jitem>div{flex:1;min-width:0}
+.jitem i{width:10px;height:10px;flex:none;margin-top:7px;border-radius:50%}
+.jitem p{white-space:pre-wrap;color:#39516e;margin:4px 0}
+.jitem .jlinks{gap:10px}
+.jitem .jlinks>*:last-child{color:var(--fade)}
+.jitem .jrow b:last-child{text-align:right}
+.jrisk,#jstatus{font-size:13px;color:#436081;border-radius:10px;background:var(--tint);margin-top:12px;padding:12px 14px}
+.jrisk div{color:#893f12;padding:10px 4px 12px}
+.jrisk:has(div),#diary .problem{color:#ac410e;background:#fff5e8}
+.jline{margin:12px 0}
+.jline input{min-width:0;flex:1}
+.jtrack{margin:16px 0 8px}
+.jdots{height:34px;margin:4px 6px;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px 10%) center/100% 75% no-repeat,linear-gradient(#e4edfc,#e4edfc) center/100% 2px no-repeat;position:relative}
+.jdots button{position:absolute;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border:2px solid white;border-radius:50%}
+.jdots button:hover{outline:3px solid #b7dcff}
+#diary .jchips label{cursor:pointer;position:relative}
+.jchips input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.jchips span{display:block;border:1px solid #d9e3f0;border-radius:24px;color:#40536e;min-width:42px;font-size:14px;text-align:center;padding:6px 13px}
+.jchips input:checked+span{color:#0365d7;background:#e2f0ff;border-color:#7ebdff;font-weight:600}
+.jchips input:focus-visible+span{outline:2px solid #3088fd}
+.jchips{margin:8px 0}
+#diary dialog{width:min(720px,95vw);padding:0 24px 20px;border:1px solid var(--hair);color:#132641;max-height:92dvh;overscroll-behavior:contain;box-shadow:0 20px 80px #001e5533}
+#diary dialog.jwide{width:min(1250px,98vw)}
+body:has(#jmodal[open]){overflow:hidden}
+#diary .jhead,#diary .jfoot{background:white;position:sticky;z-index:4;padding:15px 0}
+.jhead{top:0;margin-bottom:14px;border-bottom:1px solid var(--hair)}
+.jhead h2{font-weight:750}
+#diary .jclose{font-size:24px;line-height:30px;width:32px;border-radius:50%;background:#f3f7fc}
+.jfoot{bottom:-20px;border-top:1px solid var(--hair)}
+.jpick{padding:8px 0;border-bottom:1px solid var(--hair)}
+#diary .jpickname{justify-content:flex-start;text-align:left;flex:1}
+.jpick small{display:block}
+#diary .jheart{width:40px;font-size:24px}
+.jdrug{justify-content:start;margin:6px 0 12px}
+.jdrug a{margin-left:auto}
+.jdrug img,.jpick img,.jsymbol{width:47px;height:47px;object-fit:contain;mix-blend-mode:multiply;flex:none}
+.jsymbol{display:grid;place-items:center;color:var(--blue);font-size:28px}
+#doseForm fieldset{padding:0;border:none;margin:14px 0;min-width:0}
+#doseForm legend,#doseForm>label:not(.jswitch){font-size:14px;color:#475a74}
+#diary #doseForm [name=amount]{font-size:23px;display:block;width:100%;border:0;border-radius:0;border-bottom:2px solid #85bcf4;padding:6px 0;color:var(--text)}
+#doseForm .jrow{margin:12px 0}
+#doseForm [name=purity]{width:94px;text-align:right}
+#doseForm [type=datetime-local]{width:225px}
+#doseForm .jrow span{white-space:nowrap}
+#diary .jswitch input{appearance:none;position:relative;border:0;background:#b5c4d7;border-radius:20px;width:44px;height:26px;cursor:pointer;padding:0;flex:none}
+.jswitch input:after{content:"";position:absolute;top:3px;left:3px;border-radius:50%;background:white;width:20px;height:20px;box-shadow:0 2px 5px #00307033}
+#diary .jswitch input:checked{background:var(--cta)}
+.jswitch input:checked:after{left:21px}
+.jruler{margin:10px 0;height:14px;background:repeating-linear-gradient(90deg,#498ae5 0 1px,transparent 1px 50px),repeating-linear-gradient(90deg,#8dbff9 0 1px,transparent 1px 10px) left bottom/100% 60% no-repeat}
+#capStatus{font-size:13px;color:var(--fade);padding-bottom:4px}
+#diary summary{color:var(--cta);font-size:14px;padding:10px 0}
+#diary details small{display:block;margin:5px 0}
+#diary .jerror{color:#b4321b;margin:8px 0}
+#diary #summaryText{min-height:200px}
+@media(max-width:680px){
+ .journal .shell{padding-top:14px}
+ .jtitle h1{font-size:24px}
+ #diary .jtitle .jbtn{padding:8px 13px}
+ .jtabs{justify-content:space-between;gap:5px}
+ .jtoolbar{gap:4px;flex-wrap:wrap}
+ .jtoolbar .jlinks{gap:4px}
+ #diary .jtoolbar input{width:133px}
+ .jpanel{padding:13px 12px}
+ #diary h2{font-size:16px}
+ .jpanel .jlinks{gap:4px}
+ .jlinks button{font-size:13px}
+ #diary dialog{padding-inline:15px;border-radius:18px 18px 0 0;width:100%;max-width:none;max-height:95dvh;margin:auto auto 0}
+ #diary .jchips span{padding:7px 10px;min-width:37px;font-size:13px}
+ .jchips{gap:6px}
+ #diary #doseForm [type=datetime-local]{width:68%;padding-inline:6px;font-size:13px}
+ .jline{gap:6px}
+ .jrow{gap:6px}
+ #diary small,.jhint{font-size:12px}
+}
+/* 同一份日志从曲线到总计连续排版 */
+#diary{scroll-margin-top:82px}
+.jsessionbar,.jheading,.jdose summary,.jfeel,.jfields,.jaxis{display:flex;align-items:center;gap:10px}
+.jsessionbar{margin:0 0 14px;flex-wrap:wrap}
+.jsessionbar select{flex:1;min-width:110px}
+.jsessionbar button{flex:none}
+#diary .jsheet{padding:21px 26px;box-shadow:0 5px 24px #09336508}
+#diary .jsheet .jheading{flex-wrap:wrap}
+#diary .jheading h2{font-size:23px}
+.jheading .jlinks{margin-left:auto}
+#diary .jsection{padding:16px 0;border-top:1px solid var(--hair)}
+#diary .jsheet .jhint{border-bottom:0;padding-bottom:0;margin-bottom:15px;font-size:12px}
+.jsection .jrow h2{font-size:17px}
+#diary .jdose{margin:6px 0 0}
+#diary .jdose summary{border:none;color:#192e4e;background:#f6faff;border-radius:10px;gap:12px;min-height:65px;padding:10px 15px;font-size:16px}
+#diary .jdose[open] summary{border-radius:10px 10px 0 0;background:#e8f3ff}
+#diary .jdose summary small{display:block}
+.jdose summary i{border-radius:50%;width:10px;height:10px;flex:none}
+.jdose summary .jamount{margin-left:auto;white-space:nowrap}
+#diary .jdose summary:after{margin-left:4px;color:#4775ad;width:8px;height:8px}
+.jdetail{padding:14px;border:1px solid #e0ebf7;border-top:0;border-radius:0 0 10px 10px}
+.jfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));align-items:start;gap:12px}
+.jfields b,.jfields small{display:block}
+.jfields b{font-size:14px}
+.jdetail .jlinks{margin-top:10px}
+.jdetail .jlinks button:last-child{color:#ad3852}
+.jmemo,.jfeel span{white-space:pre-wrap;overflow-wrap:anywhere}
+.jmemo{margin:12px 0}
+#diary .jfeel{display:grid;grid-template-columns:48px 56px 1fr 13px;text-align:left;width:100%;padding:12px 8px;border-bottom:1px solid #edf2f9;color:#233a5d;font-size:14px}
+.jfeel time,.jfeel i{color:var(--fade)}
+.jfeel i{font-style:normal;font-size:20px}
+.jfeel b{color:#086bd9}
+.jfeel:hover{background:#f5faff}
+#feelForm .jchips{display:grid;grid-template-columns:repeat(6,1fr)}
+#feelForm .jchips span{border-radius:9px;padding:6px 2px;min-width:0}
+.feelruler{height:13px;background:repeating-linear-gradient(to right,#9fb7d3 0 1px,transparent 1px 8px);mask-image:linear-gradient(#0004,#000)}
+.jaxis{padding-top:3px}
+.jsum{border-bottom:1px solid #edf1f9;padding:10px 3px;font-weight:600;margin-bottom:8px}
+#diary .logcard{width:100%;display:flex;flex-direction:column;align-items:flex-start;position:relative;gap:4px;padding:15px 38px 15px 16px;margin-top:12px;border:1px solid #dce8f8;border-radius:12px;text-align:left;background:linear-gradient(110deg,#f6faff,#fff);font-size:14px}
+.logcard:hover{border-color:#89bcf8!important}
+.logdate,.logcounts{font-size:13px;color:#45668b}
+.logcard strong{font-size:17px}
+.logcard .arrow{font-size:25px;position:absolute;right:16px;color:var(--blue)}
+.logcard .excerpt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;color:#4e6485}
+#diary #found{margin-top:12px}
+#diary #sessionForm label,#diary #feelEditor label{display:block;margin:10px 0}
+#diary .exportPanel .jswitch{padding:6px 0;font-size:14px}
+.exportPanel>p{font-size:13px;color:#536b89}
+#picPreview{background:#e7f0fc;padding:12px;border-radius:12px}
+#diary #picPreview canvas{box-shadow:0 2px 14px #17375817;margin:0 auto 10px;border-radius:8px}
+#diary #picButtons{flex-wrap:wrap}
+@media(max-width:680px){
+ #diary .jsheet{padding:14px}
+ #diary .jheading h2{font-size:20px}
+ #diary .jheading .jlinks button{padding:3px;font-size:12px}
+ .jheading .jlinks{margin-left:0}
+ .jsessionbar{gap:6px}
+ #diary .jsessionbar select{font-size:13px;padding:7px}
+ #diary .jsessionbar button{font-size:13px}
+ #diary .jdose summary{font-size:14px;padding:10px;gap:8px}
+ .jfields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jfields b{font-size:13px}
+ #diary .jfeel{grid-template-columns:40px 48px 1fr 10px;gap:5px}
+ .jpanel .jaxis{gap:3px}
+ #picPreview{padding:6px}
+}
+
