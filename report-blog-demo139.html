@@ -1,0 +1,644 @@
+<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四种幻觉机理分析 · MYDOSE</title><link rel="stylesheet" href="style.css?v=61263e6f31f9"><script defer src="index-data.js?v=4fecc39fa300"></script><script defer src="app.js?v=a38b2a472344"></script></head>
+<body class="reports"><header class="topbar"><button id="menu" aria-label="打开菜单"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="brand" href="index.html"><i class="brandmark"></i><span class="brandtext"><b>MY<span>DOSE</span></b><small>药物与化学物质百科</small></span></a><nav class="topnav"><a class="" href="index.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>首页</a><a class="" href="library.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>物质库</a><a class="" href="categories.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>分类</a><a class="active" href="reports.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>药物报告</a><a class="" href="interactions.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1 21h22L12 3Zm0 6v5m0 3v1"/></svg>合用风险</a><a class="" href="journal.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>用药记录</a><a class="" href="tools.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>工具</a></nav>
+<div class="actions"><button class="lookup" type="button" aria-label="站内搜索" aria-haspopup="dialog"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<button id="bell" aria-label="公告"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button><a class="profile" href="favorites.html" aria-label="我的收藏"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a></div></header>
+<div id="menu-overlay"></div><div class="shell"><aside id="sidebar"><div class="drawer"><a class="brand" href="index.html"><i class="brandmark"></i><span class="brandtext"><b>MY<span>DOSE</span></b><small>药物与化学物质百科</small></span></a><button id="menu-close" aria-label="关闭菜单"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="drawer"><a class="side-link " href="index.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>首页</span></a><a class="side-link " href="library.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span>物质库</span></a></div><a class="side-link journal-shortcut " href="journal.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>用药记录</span></a><a class="side-link " href="index.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>首页</span></a><h4><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>物质分类</h4><a class="side-link " href="category-68da38b49d4054ef.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></svg><span>迷幻剂</span><small>›</small></a><a class="side-link " href="category-f86a17a7c94f2a39.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg><span>抑制剂</span><small>›</small></a><a class="side-link " href="category-c0305bcf2e6fc77c.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>兴奋剂</span><small>›</small></a><a class="side-link " href="category-7d76fdf79a10dbad.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span>解离剂</span><small>›</small></a><a class="side-link " href="category-3353a66b20aaa3f5.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4A5.65 5.65 0 1 1 20 12L12 20A5.65 5.65 0 1 1 4 12ZM8 8l8 8"/></svg><span>阿片类药物</span><small>›</small></a><a class="side-link " href="category-a2169ee2bf2b80a5.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4"/></svg><span>大麻类</span><small>›</small></a><a class="side-link " href="category-58356abf029250d7.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1 21h22L12 3Zm0 6v5m0 3v1"/></svg><span>谵妄剂</span><small>›</small></a><a class="side-link " href="category-451ab62c34324c90.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg><span>抗抑郁药</span><small>›</small></a><a class="side-link " href="category-7144c1e347a05046.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-6-1q-4 2-3 6-3 5 2 7 1 5 7 3V5a3 3 0 0 1 6-1q4 2 3 6 3 5-2 7-1 5-7 3M8 8l-1-3m-4 5 4 1m-2 6q0-3 3-3m8-6 1-3m4 5-4 1m2 6q0-3-3-3"/></svg><span>益智剂</span><small>›</small></a><a class="side-link " href="category-067ba2a7463a3586.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 16h9"/></svg><span>化工原料</span><small>›</small></a><h4>功能工具</h4><a class="side-link " href="interactions.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1 21h22L12 3Zm0 6v5m0 3v1"/></svg><span>不能共用的物质</span></a><a class="side-link " href="reports.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span>药物报告</span></a><a class="side-link " href="tools.html#curves"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18l6-12 7 11 7-14"/><circle cx="2" cy="18" r="1.4"/><circle cx="8" cy="6" r="1.5"/><circle cx="15" cy="17" r="1.5"/><circle cx="22" cy="3" r="1.5"/></svg><span>曲线查询</span></a><a class="side-link " href="tools.html#dose"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>剂量换算</span></a><a class="side-link " href="tools.html#structure"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4"/></svg><span>化学结构查询</span></a><a class="side-link " href="tools.html#law"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-4 7h8L7 7zM17 7l-4 7h8l-4-7z"/></svg><span>法规与管制</span></a><div class="mobile-actions"><a class="side-link " href="categories.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>分类</span></a><a class="side-link " href="tools.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>工具</span></a><a class="side-link " href="favorites.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z"/></svg><span>我的收藏</span></a><a class="side-link " href="about.html"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>关于</span></a></div></aside><main><div class="crumb"><a class="" href="index.html">首页</a> › <a class="" href="reports.html">药物报告</a> › 药理专题</div>
+    <article class="panel paper"><header><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg> <b>药理专题</b><h1>四种幻觉机理分析</h1>
+    <small>烩饭　·　2026-12-01　·　站内归档　·　CC BY-NC-SA 4.0</small><div class="archive-meta">原分类 · 药理　#介绍</div><div></div></header>
+    <p class="paper-lead">药理</p>
+    <nav aria-label="文章目录"><b>本文目录</b><a class="" href="#part-1">致幻的四种机理：逐一拆解</a><a class="" href="#part-2">机理一：5-HT₂A 激动</a><a class="" href="#part-3">药理</a><a class="" href="#part-4">药代</a><a class="" href="#part-5">临床画像</a><a class="" href="#part-6">拮抗</a><a class="" href="#part-7">分析：为什么这类&quot;最像致幻&quot;</a><a class="" href="#part-8">机理二：NMDA 拮抗</a><a class="" href="#part-9">药理</a><a class="" href="#part-10">药代</a><a class="" href="#part-11">临床画像</a><a class="" href="#part-12">拮抗</a><a class="" href="#part-13">分析：为什么它&quot;不像致幻剂&quot;</a><a class="" href="#part-14">机理三：KOR 激动</a><a class="" href="#part-15">药理</a><a class="" href="#part-16">药代</a><a class="" href="#part-17">临床画像</a><a class="" href="#part-18">拮抗</a><a class="" href="#part-19">分析：为什么它&quot;最神秘&quot;</a><a class="" href="#part-20">机理四：M 受体阻断</a><a class="" href="#part-21">药理</a><a class="" href="#part-22">药代</a><a class="" href="#part-23">临床画像</a><a class="" href="#part-24">拮抗</a><a class="" href="#part-25">分析：为什么它&quot;最危险&quot;</a><a class="" href="#part-26">四机制对比总表</a><a class="" href="#part-27">一个反直觉的发现</a><a class="" href="#part-28">总结</a><a class="" href="#part-29">附：三种状态的快速区分</a><a class="" href="#part-30">声明</a></nav>
+    <div class="prose"><h2 id="part-1">致幻的四种机理：逐一拆解</h2>
+<blockquote>
+<p><strong>先明确</strong>：严格意义上的&quot;致幻剂&quot;（hallucinogen）只有第一类——5-HT₂A 激动剂。
+另外三类是<strong>其他药理类别</strong>，但都能产生幻觉。所以更准确的说法是：<strong>四种&quot;产生幻觉的药理机制&quot;</strong>。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>机理</th>
+<th>靶点</th>
+<th>药物类别</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>①</strong></td>
+<td><strong>5-HT₂A 激动</strong></td>
+<td>血清素能致幻剂</td>
+<td>LSD、psilocybin、DMT</td>
+</tr>
+<tr>
+<td><strong>②</strong></td>
+<td><strong>NMDA 拮抗</strong></td>
+<td>解离剂</td>
+<td>氯胺酮、PCP、右美沙芬</td>
+</tr>
+<tr>
+<td><strong>③</strong></td>
+<td><strong>KOR 激动</strong></td>
+<td>κ-阿片激动剂</td>
+<td>Salvinorin A</td>
+</tr>
+<tr>
+<td><strong>④</strong></td>
+<td><strong>M 受体阻断</strong></td>
+<td>抗胆碱能剂</td>
+<td>阿托品、东莨菪碱、苯海索</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ 表中多数物质属管制或处方药。</p>
+</blockquote>
+<hr />
+<h2 id="part-2">机理一：5-HT₂A 激动</h2>
+<h2 id="part-3">药理</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受体</td>
+<td>Gq/11 偶联 GPCR</td>
+</tr>
+<tr>
+<td>分布</td>
+<td>皮层第 5 层锥体细胞<strong>顶树突</strong>、屏状核、丘脑</td>
+</tr>
+<tr>
+<td>激活后</td>
+<td>PLC → IP₃/DAG → Ca²⁺↑</td>
+</tr>
+<tr>
+<td>第二通路</td>
+<td>β-arrestin</td>
+</tr>
+</tbody>
+</table>
+<p><strong>机制链：</strong></p>
+<pre><code>5-HT₂A 激动 → 皮层兴奋性↑ → 丘脑门控失灵
+   ↓
+感觉信息过载 → 大脑强行整合 → 幻视、联觉
+</code></pre>
+<h2 id="part-4">药代</h2>
+<table>
+<thead>
+<tr>
+<th>物质</th>
+<th>Tmax</th>
+<th>半衰期</th>
+<th>作用时长</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LSD</strong></td>
+<td>1–2 h</td>
+<td>3–4 h</td>
+<td><strong>8–12 h</strong></td>
+<td>PK-PD 脱节（卡在受体里）</td>
+</tr>
+<tr>
+<td><strong>psilocin</strong></td>
+<td>1–2 h</td>
+<td>2–3 h</td>
+<td>4–6 h</td>
+<td>前药转化</td>
+</tr>
+<tr>
+<td><strong>DMT</strong></td>
+<td>数分钟</td>
+<td>10–15 min</td>
+<td>15–30 min</td>
+<td>MAO-A 快速代谢</td>
+</tr>
+<tr>
+<td><strong>麦司卡林</strong></td>
+<td>2 h</td>
+<td>约 6 h</td>
+<td>8–12 h</td>
+<td>效价低、时程长</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-5">临床画像</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意识</td>
+<td><strong>清醒</strong></td>
+</tr>
+<tr>
+<td>幻觉</td>
+<td>视错觉、几何图形、颜色增强</td>
+</tr>
+<tr>
+<td>特征</td>
+<td><strong>联觉</strong>（听到颜色）</td>
+</tr>
+<tr>
+<td>现实检验</td>
+<td>部分保留</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-6">拮抗</h2>
+<ul>
+<li><strong>5-HT₂A 拮抗剂</strong>：酮色林、利培酮、奥氮平、匹莫范色林</li>
+<li><strong>无特效解毒剂</strong>，以苯二氮䓬类 + 支持治疗为主</li>
+</ul>
+<h2 id="part-7">分析：为什么这类&quot;最像致幻&quot;</h2>
+<p>因为它是<strong>唯一以&quot;感知内容改写&quot;为核心的机制</strong>——你看到的还是世界，只是世界变了样。<strong>意识清醒、记忆保留、能描述</strong>，所以最符合&quot;致幻&quot;的直觉定义。</p>
+<hr />
+<h2 id="part-8">机理二：NMDA 拮抗</h2>
+<h2 id="part-9">药理</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受体</td>
+<td>离子型谷氨酸受体（PCP 位点）</td>
+</tr>
+<tr>
+<td>作用</td>
+<td>非竞争性通道阻滞</td>
+</tr>
+<tr>
+<td>关键</td>
+<td><strong>优先阻断抑制性中间神经元</strong></td>
+</tr>
+<tr>
+<td>结果</td>
+<td>锥体细胞脱抑制 → 同步紊乱</td>
+</tr>
+</tbody>
+</table>
+<p><strong>机制链：</strong></p>
+<pre><code>NMDA 阻断（中间神经元）→ 脱抑制 → 谷氨酸爆发
+   ↓
+丘脑–皮层绑定失败 → 自我与体验分离
+</code></pre>
+<h2 id="part-10">药代</h2>
+<table>
+<thead>
+<tr>
+<th>物质</th>
+<th>Tmax</th>
+<th>半衰期</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>氯胺酮</strong></td>
+<td>1–2 h（口服）</td>
+<td>2–3 h</td>
+<td>高亲和力、慢解离</td>
+</tr>
+<tr>
+<td><strong>右美沙芬</strong></td>
+<td>2–3 h</td>
+<td>2–4 h</td>
+<td>CYP2D6 代谢，个体差异大</td>
+</tr>
+<tr>
+<td><strong>一氧化二氮</strong></td>
+<td>数分钟</td>
+<td>数分钟</td>
+<td>不代谢，经肺排出</td>
+</tr>
+<tr>
+<td><strong>美金刚</strong></td>
+<td>3–8 h</td>
+<td><strong>60–80 h</strong></td>
+<td>低亲和力、快解离，蓄积风险</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-11">临床画像</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意识</td>
+<td><strong>模糊或&quot;漂浮&quot;</strong></td>
+</tr>
+<tr>
+<td>幻觉</td>
+<td>出体体验、身体变形</td>
+</tr>
+<tr>
+<td>特征</td>
+<td><strong>自我与身体分离</strong></td>
+</tr>
+<tr>
+<td>现实检验</td>
+<td>减弱</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-12">拮抗</h2>
+<ul>
+<li><strong>无特效解毒剂</strong></li>
+<li>苯二氮䓬类控制激越</li>
+<li>关键：<strong>气道保护</strong>（氯胺酮过量易误吸）</li>
+</ul>
+<h2 id="part-13">分析：为什么它&quot;不像致幻剂&quot;</h2>
+<p>因为它产生的核心不是&quot;幻觉&quot;，而是**&quot;分离&quot;**——你问的是&quot;我在哪&quot;，不是&quot;那是什么&quot;。</p>
+<p><strong>而且它不是&quot;感知过载&quot;，是&quot;绑定失败&quot;。</strong> 这是两类完全不同的体验。</p>
+<hr />
+<h2 id="part-14">机理三：KOR 激动</h2>
+<h2 id="part-15">药理</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受体</td>
+<td><strong>κ-阿片受体</strong>（Gi/o 偶联）</td>
+</tr>
+<tr>
+<td>分布</td>
+<td><strong>屏状核</strong>、皮层、杏仁核</td>
+</tr>
+<tr>
+<td>激活后</td>
+<td>K⁺ 通道开放 → 神经元<strong>超极化</strong>（抑制）</td>
+</tr>
+<tr>
+<td>特点</td>
+<td>与 5-HT₂A <strong>方向相反</strong>——一个是兴奋，一个是抑制</td>
+</tr>
+</tbody>
+</table>
+<p><strong>机制链：</strong></p>
+<pre><code>KOR 激动 → 屏状核抑制 → 皮层整合失调
+   ↓
+空间感、能动性错乱 → &quot;被操控感&quot;
+</code></pre>
+<h2 id="part-16">药代</h2>
+<table>
+<thead>
+<tr>
+<th>物质</th>
+<th>给药</th>
+<th>起效</th>
+<th>时长</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Salvinorin A</strong></td>
+<td>吸入/口腔黏膜</td>
+<td><strong>数十秒</strong></td>
+<td><strong>15–30 min</strong></td>
+<td>效价极高、非含氮二萜</td>
+</tr>
+</tbody>
+</table>
+<p><strong>它是唯一已知的、非含氮的天然 KOR 激动剂</strong>——结构上完全不像其他致幻剂。</p>
+<h2 id="part-17">临床画像</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意识</td>
+<td><strong>清醒但错乱</strong></td>
+</tr>
+<tr>
+<td>幻觉</td>
+<td>空间扭曲、身体被操控</td>
+</tr>
+<tr>
+<td>特征</td>
+<td><strong>短促、强烈、怪异</strong></td>
+</tr>
+<tr>
+<td>现实检验</td>
+<td>部分保留</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-18">拮抗</h2>
+<ul>
+<li><strong>KOR 拮抗剂</strong>（nor-BNI、JDTic）——研究用</li>
+<li>纳洛酮部分有效</li>
+<li>临床以支持治疗为主</li>
+</ul>
+<h2 id="part-19">分析：为什么它&quot;最神秘&quot;</h2>
+<p>因为它是<strong>唯一通过&quot;抑制&quot;产生幻觉的机制</strong>。</p>
+<p><strong>这提示一件事：幻觉不需要&quot;大脑过度兴奋&quot;，只需要&quot;整合被打乱&quot;。</strong></p>
+<hr />
+<h2 id="part-20">机理四：M 受体阻断</h2>
+<h2 id="part-21">药理</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>受体</td>
+<td>M₁–M₅（Gq/Gi 偶联 GPCR）</td>
+</tr>
+<tr>
+<td>关键变量</td>
+<td><strong>能否过血脑屏障</strong></td>
+</tr>
+<tr>
+<td>叔胺（入脑）</td>
+<td>阿托品、东莨菪碱、苯海索、苯扎托品</td>
+</tr>
+<tr>
+<td>季铵（不入脑）</td>
+<td>异丙托溴铵、噻托溴铵、曲司氯铵</td>
+</tr>
+</tbody>
+</table>
+<p><strong>机制链：</strong></p>
+<pre><code>M₁ 阻断（皮层 + 海马）→ 感觉门控失效 + 记忆编码障碍
+   ↓
+无法区分&quot;想象&quot;与&quot;现实&quot; → 真幻觉 + 谵妄
+</code></pre>
+<h2 id="part-22">药代</h2>
+<table>
+<thead>
+<tr>
+<th>物质</th>
+<th>Tmax</th>
+<th>半衰期</th>
+<th>入脑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阿托品</strong></td>
+<td>1–2 h</td>
+<td>2–3 h</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>东莨菪碱</strong></td>
+<td>0.5–1 h</td>
+<td>4–5 h</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>苯海索</strong></td>
+<td>1–2 h</td>
+<td>3–5 h</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>苯扎托品</strong></td>
+<td>1–4 h</td>
+<td>6–12 h</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-23">临床画像</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意识</td>
+<td><strong>谵妄（模糊、波动）</strong></td>
+</tr>
+<tr>
+<td>幻觉</td>
+<td><strong>真幻觉</strong>（看到不存在的人/物）</td>
+</tr>
+<tr>
+<td>特征</td>
+<td><strong>事后常不记得</strong></td>
+</tr>
+<tr>
+<td>伴随</td>
+<td>口干、无汗、尿潴留、瞳孔散大</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-24">拮抗</h2>
+<ul>
+<li><strong>毒扁豆碱</strong>（0.5–2 mg 缓慢静注）——<strong>可入脑</strong>，是特效解毒</li>
+<li>新斯的明（季铵，不入脑）<strong>无效</strong></li>
+</ul>
+<h2 id="part-25">分析：为什么它&quot;最危险&quot;</h2>
+<p>因为它是<strong>唯一同时破坏&quot;感知&quot;和&quot;判断&quot;的机制</strong>——患者不仅看到不存在的东西，还<strong>失去了分辨真假的能力</strong>。</p>
+<p><strong>这就是&quot;谵妄&quot;和&quot;致幻&quot;的临床分野。</strong></p>
+<hr />
+<h2 id="part-26">四机制对比总表</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>① 5-HT₂A</th>
+<th>② NMDA</th>
+<th>③ KOR</th>
+<th>④ M 受体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>作用方向</strong></td>
+<td>兴奋</td>
+<td>脱抑制（净兴奋）</td>
+<td><strong>抑制</strong></td>
+<td>抑制</td>
+</tr>
+<tr>
+<td><strong>意识</strong></td>
+<td>清醒</td>
+<td>模糊</td>
+<td>清醒但错乱</td>
+<td><strong>谵妄</strong></td>
+</tr>
+<tr>
+<td><strong>幻觉类型</strong></td>
+<td>视错觉、联觉</td>
+<td>出体、变形</td>
+<td>空间错乱</td>
+<td><strong>真幻觉</strong></td>
+</tr>
+<tr>
+<td><strong>记忆</strong></td>
+<td>保留</td>
+<td>部分缺失</td>
+<td>保留</td>
+<td><strong>常缺失</strong></td>
+</tr>
+<tr>
+<td><strong>现实检验</strong></td>
+<td>部分保留</td>
+<td>减弱</td>
+<td>部分保留</td>
+<td><strong>丧失</strong></td>
+</tr>
+<tr>
+<td><strong>拮抗剂</strong></td>
+<td>5-HT₂A 拮抗剂</td>
+<td>无特效</td>
+<td>KOR 拮抗剂（研究）</td>
+<td><strong>毒扁豆碱</strong></td>
+</tr>
+<tr>
+<td><strong>致死性</strong></td>
+<td>低（NBOMe 例外）</td>
+<td>中（误吸、心律失常）</td>
+<td>低</td>
+<td>中（高热、抽搐）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-27">一个反直觉的发现</h2>
+<p>看这张表：</p>
+<table>
+<thead>
+<tr>
+<th>机理</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5-HT₂A</td>
+<td><strong>兴奋</strong></td>
+</tr>
+<tr>
+<td>NMDA</td>
+<td>脱抑制（净兴奋）</td>
+</tr>
+<tr>
+<td>KOR</td>
+<td><strong>抑制</strong></td>
+</tr>
+<tr>
+<td>M 受体</td>
+<td><strong>抑制</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>两种&quot;兴奋&quot;，两种&quot;抑制&quot;——但都能产生幻觉。</strong></p>
+<p><strong>这说明：</strong></p>
+<blockquote>
+<p><strong>幻觉不是&quot;大脑太兴奋&quot;或&quot;太抑制&quot;的结果，而是&quot;整合被打乱&quot;的结果。</strong></p>
+<p><strong>方向不重要，失调才重要。</strong></p>
+</blockquote>
+<hr />
+<h2 id="part-28">总结</h2>
+<blockquote>
+<p><strong>四种机理，四种&quot;坏法&quot;：</strong></p>
+<p><strong>① 5-HT₂A：过滤器失灵 → 看得太多</strong>
+<strong>② NMDA：绑定失败 → 绑不住自我</strong>
+<strong>③ KOR：空间错位 → 被操控感</strong>
+<strong>④ M 受体：判断失灵 → 分不清真假</strong></p>
+<p><strong>前三种还能&quot;知道自己在体验&quot;，第四种连&quot;知道&quot;都做不到。</strong></p>
+</blockquote>
+<hr />
+<h2 id="part-29">附：三种状态的快速区分</h2>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>核心</th>
+<th>意识</th>
+<th>记忆</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>致幻</strong>（5-HT₂A）</td>
+<td>感知被改写</td>
+<td>清醒</td>
+<td>保留</td>
+</tr>
+<tr>
+<td><strong>解离</strong>（NMDA）</td>
+<td>自我与体验分离</td>
+<td>模糊</td>
+<td>部分缺失</td>
+</tr>
+<tr>
+<td><strong>谵妄</strong>（M 受体）</td>
+<td>判断失灵</td>
+<td><strong>模糊</strong></td>
+<td><strong>常缺失</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>记忆口诀：</strong></p>
+<blockquote>
+<p>致幻是&quot;东西变了&quot;，解离是&quot;我变了&quot;，谵妄是&quot;我分不清了&quot;。</p>
+</blockquote>
+<hr />
+<h2 id="part-30">声明</h2>
+<blockquote>
+<p>本文为<strong>神经药理学层面的机制解释</strong>，供学习、检索与科普使用，<strong>不构成任何使用建议</strong>。</p>
+<p>文中提到的管制物质在中国属于毒品，制造、贩卖、持有、运输均可能构成刑事犯罪。</p>
+<p>本文不提供任何药物的剂量、用法、获取渠道信息。所有药物均需遵医嘱使用；任何疑似过量都是急症，需立即就医。</p>
+</blockquote>
+<hr />
+<p>:::note[联系方式?]
+如果您发现了某个文章的错误欢迎您的指正,或者您有任何建议。
+X：<button type="button" class="source-btn" data-source="https://x.com/Huifan99/" aria-haspopup="dialog">@Huifan99</button>
+:::</p>
+</div>
+    <footer><span>资料出处　站内归档</span><a class="" href="reports.html">返回报告列表 ›</a></footer></article><section class="supplement"><h2>继续阅读</h2><div class="records"><article class="report-card panel" data-type="药理专题" data-text="站内归档 烩饭 介绍 药理 ">
+    <div class="record-type"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>药理专题<small>2026-12-01</small></div>
+    <h3><a class="" href="report-blog-demo137.html">NMDA 通道和解离的关系</a></h3><p>药理</p>
+    <div class="record-foot"><div></div><a class="original" href="report-blog-demo137.html">阅读全文 ›</a></div></article><article class="report-card panel" data-type="药理专题" data-text="站内归档 烩饭 介绍 药理 ">
+    <div class="record-type"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>药理专题<small>2026-12-01</small></div>
+    <h3><a class="" href="report-blog-demo138.html">常见两类致幻机制对比：5-HT₂A 激动 vs M 受体阻断</a></h3><p>药理</p>
+    <div class="record-foot"><div></div><a class="original" href="report-blog-demo138.html">阅读全文 ›</a></div></article></div></section><footer class="legal"><h3>免责声明</h3><p>本站仅供科普与资料检索，不能替代医生诊断、处方或药师指导。制剂规格、研究曲线及分类均不构成使用建议。合用风险清单并不完整，未列出的组合也可能有危险。疑似中毒、呼吸困难或无法唤醒时，请立即联系当地急救服务。</p></footer></main></div>
+<dialog id="source-dialog" aria-labelledby="source-title" class="reader-modal">
+<div class="reader-head"><h2 id="source-title"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>资料出处</h2><form method="dialog"><button aria-label="关闭出处">×</button></form></div>
+<div id="source-context"></div><p id="source-summary"></p><p id="source-hint"></p>
+<div class="source-card"><b id="source-domain"></b><input id="source-url" readonly aria-label="来源地址"><button type="button" class="primary" id="source-copy">复制地址</button><span id="copy-note" role="status"></span></div>
+</dialog>
+<dialog id="quick-search" aria-labelledby="quick-title" class="reader-modal">
+<div class="reader-head"><h2 id="quick-title"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>站内搜索</h2><form method="dialog"><button aria-label="关闭搜索">×</button></form></div>
+<input type="search" id="quick-input" aria-label="搜索全部物质" placeholder="名称、英文名、CAS 号、分子式或标签">
+<div id="quick-results" class="search-matches"></div></dialog>
+<dialog id="notice"><form method="dialog"><button aria-label="关闭">×</button></form><h2>站点公告</h2><p>当前收录 599 种物质，10 个分类。收藏和最近查询仅保存在此浏览器。</p><p>本百科供学习查阅，请按具体制剂核对说明书。图表不能用于确定个人剂量或补药时间。</p></dialog></body></html>

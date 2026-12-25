@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 const root=$("#diary"), view=$("#jview"), modal=$("#jmodal"), risks=JSON.parse($("#journal-pairs").textContent);
-const key="mydose.journal.v1", library=entries.filter(a=>a.category!=="化工原料");
+const key="mydose.journal.v1", library=entries.filter(a=>!a.industrial);
 const pad=n=>String(n).padStart(2,"0"),day=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=d=>pad(d.getHours())+":"+pad(d.getMinutes()), stamp=d=>day(d)+"T"+hm(d), now=()=>new Date();
 const addDays=(d,n)=>{let a=new Date(d+"T12:00");a.setDate(a.getDate()+n);return day(a)};
 const labels=["−","±","+","++","+++","++++"],people=["本人","他人"],colors=["#0576f7","#e47539","#059686","#8957d4","#b62e63","#416176"];
@@ -111,7 +111,7 @@ function overview(){
  (weights.length?'<small>最近体重　'+weights.at(-1).kg+' kg · '+weights.at(-1).time+'</small>':'')+
  (list.length?riskBox(thisDay().map(r=>r.name)):"")+
  '<div class="jline">'+btn("share","分享此次日志","jbtn")+btn("export","存成图片","jghost")+'</div>'+
- '<details><summary>出现异常时怎么办？</summary><p>如有呼吸困难、昏迷或抽搐，请立即呼叫当地急救服务。疑似中毒时不要自行催吐，保留药品包装和时间记录。不要等待图表或在线回复。</p><a href="https://medlineplus.gov/ency/article/007579.htm">MedlinePlus 急救资料 ↗</a></details></section></article>';
+ '<details><summary>出现异常时怎么办？</summary><p>如有呼吸困难、昏迷或抽搐，请立即呼叫当地急救服务。疑似中毒时不要自行催吐，保留药品包装和时间记录。不要等待图表或在线回复。</p><button type="button" class="source-btn" data-source="https://medlineplus.gov/ency/article/007579.htm">急救资料出处</button></details></section></article>';
 }
 function feeling(id){
  const f=db.feel.find(r=>r.id===id);
@@ -196,7 +196,7 @@ function totals(list){
 }
 function riskBox(names){
  const found=risks.filter(r=>r.names.every(t=>names.includes(t)));
- return '<div class="jrisk">'+found.map(r=>'<div><b>'+esc(r.level)+' · '+esc(r.names.join(" ＋ "))+'</b><p>'+esc(r.note)+' <a target="_blank" rel="noopener" href="'+esc(r.url)+'">来源 ↗</a></p></div>').join("")+
+ return '<div class="jrisk">'+found.map(r=>'<div><b>'+esc(r.level)+' · '+esc(r.names.join(" ＋ "))+'</b><p>'+esc(r.note)+' <button type="button" class="source-btn" data-source="'+esc(r.url)+'">查看出处</button></p></div>').join("")+
  '<a href="interactions.html" target="_blank" rel="noopener">查阅合用风险 ›</a>　只核对同一使用者当天记录的已收录组合，跨天记录不在此范围。未提示不代表安全。</div>';
 }
 function popup(t,body,wide=false){
@@ -280,16 +280,16 @@ function paint(){
  if(tab===1){filter();$("#findDose").oninput=e=>{term=e.target.value;filter()}}
 }
 function picker(only=false){
- popup(only?"我的最爱":"选择物质",'<input type="search" id="subSearch" placeholder="输入中文名、英文名或 CAS 号" aria-label="搜索物质"><div id="subList"></div><div class="jline">'+btn("custom","＋ 自定义物质","jghost")+(only?btn("new","全部物质","jtext"):"")+'</div>');
+ popup(only?"我的最爱":"选择物质",'<input type="search" id="subSearch" placeholder="搜索名称、英文名、CAS 号或标签" aria-label="搜索物质"><div id="subList"></div><div class="jline">'+btn("custom","＋ 自定义物质","jghost")+(only?btn("new","全部物质","jtext"):"")+'</div>');
  function update(){
   const q=$("#subSearch").value.trim().toLowerCase();
-  const choices=library.filter(a=>(!only||db.fav.includes(a.url))&&[a.title,a.english,a.cas].join(" ").toLowerCase().includes(q)).sort((a,b)=>Number(db.fav.includes(b.url))-Number(db.fav.includes(a.url)));
+  const choices=searchEntries(q).filter(a=>!a.industrial&&(!only||db.fav.includes(a.url))).sort((a,b)=>Number(db.fav.includes(b.url))-Number(db.fav.includes(a.url)));
   $("#subList").innerHTML=choices.map(a=>'<div class="jrow jpick">'+btn("prefill",symbol(a)+'<span>'+esc(a.title)+'<small>'+esc(a.english)+'</small></span>',"jpickname",a.url)+btn("fav",db.fav.includes(a.url)?"♥":"♡","jheart",a.url)+'</div>').join("")||'<p class="jempty">暂无匹配物质，可在全部物质中点 ♡ 收藏。</p>';
  }
  $("#subSearch").oninput=update;update();$("#subSearch").focus();
 }
 function symbol(a){
- return a?.image?'<img src="'+esc(a.image)+'" alt="">':'<span class="jsymbol">◇</span>';
+ return a?.image?'<img loading="lazy" src="'+esc(a.image)+'" alt="">':'<span class="jsymbol">◇</span>';
 }
 let draft=null;
 function editor(url="",r={}){
@@ -344,7 +344,7 @@ function saveDose(f){
  if(!r.name)return fail("请填写物质名称。");
  if(!r.url){
   const item=entries.find(a=>a.title===r.name);
-  if(item?.category==="化工原料")return fail("化工原料不属于用药记录。");
+  if(item?.industrial)return fail("化工原料不属于用药记录。");
   r.url=item?.url||"";
  }
  if(!r.unknown&&(!r.amount||!Number.isFinite(r.amount)||r.amount<0))return fail("请核对实际用量。");

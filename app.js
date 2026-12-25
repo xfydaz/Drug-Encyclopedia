@@ -5,7 +5,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 
 /* 手机端抽屉菜单 */
 const menuBtn = $("#menu"), overlay = $("#menu-overlay"), closeBtn = $("#menu-close");
-function setMenu(open){ document.body.classList.toggle("menu-open", open); }
+function setMenu(open){
+  document.body.classList.toggle("menu-open",open);
+  menuBtn.setAttribute("aria-expanded",open);
+  if(open)closeBtn.focus();
+  else if(document.activeElement.closest("#sidebar"))menuBtn.focus();
+}
 if(menuBtn) menuBtn.onclick = () => setMenu(!document.body.classList.contains("menu-open"));
 if(overlay) overlay.onclick = () => setMenu(false);
 if(closeBtn) closeBtn.onclick = () => setMenu(false);
@@ -25,14 +30,119 @@ function results(box, arr, empty){
     box.append(el);
   }
 }
-function runSearch(){
-  const input = $("#search"), box = $("#matches");
-  if(!input) return;
-  const s = input.value.trim().toLowerCase();
-  results(box, s ? entries.filter(a => [a.title,a.english,a.cas,a.formula,a.category,a.summary,...a.tags].join(" ").toLowerCase().includes(s)) : [], s ? "没有匹配条目" : "");
+// 站内资料卡只展示出处，不请求外部页面。
+const sourceDialog=$("#source-dialog");
+document.addEventListener("click",event=>{
+  const b=event.target.closest("button[data-source]");
+  if(!b)return;
+  const ref=b.dataset.source, addr=$("#source-url");
+  let host="";
+  try{host=new URL(ref,"https://localhost/").hostname.replace(/^www\./,"")}catch{}
+  const card=b.closest(".report-card,.pair-card,.jrisk>div");
+  const label=card?.querySelector("h3,b")?.textContent || $(".paper h1") || $("#entry h1")?.textContent || document.title.split(" · ")[0];
+  const caption=b.textContent.trim();
+  $("#source-context").textContent=["资料出处","查看出处"].includes(caption)?label:label+" · "+caption;
+  const excerpt=card?.querySelector("p") || $(".paper-lead") || $("#entry .abstract");
+  $("#source-summary").textContent=excerpt?.firstChild?.textContent.trim() || "";
+  $("#source-domain").textContent=host||"资料来源";
+  $("#source-hint").textContent=host.endsWith(".wikipedia.org")?
+    "这是百科条目，资料仍需核对。请勿据此决定个人用量。":
+    "地址仅供核对出处。复制后可自行查阅原文，本页不会跳转。";
+  addr.value=ref;
+  $("#copy-note").textContent="";
+  sourceDialog.showModal();
+});
+$("#source-copy").onclick=async()=>{
+  const a=$("#source-url"), note=$("#copy-note");
+  try{await navigator.clipboard.writeText(a.value);note.textContent="地址已复制"}
+  catch{a.focus();a.select();note.textContent="已选中地址，请手动复制"}
+};
+for(const dlg of document.querySelectorAll(".reader-modal,#notice")){
+  dlg.addEventListener("click",e=>{
+    if(e.target!==dlg)return;
+    const r=dlg.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)dlg.close();
+  });
 }
-if($("#search")) $("#search").addEventListener("input", runSearch);
-if($("#search-form")) $("#search-form").addEventListener("submit", e => { e.preventDefault(); runSearch(); });
+
+// 搜索支持中英文、全角字符、化学式下标、CAS 号和标签。
+const norm=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[‐‑–—−]/g,"-").trim();
+const indexByUrl=new Map(entries.map(a=>{
+  const primary=[a.title,a.english,a.cas,a.formula].map(norm);
+  const full=primary.concat([a.category,...a.tags,a.summary].map(norm)).join(" ");
+  return [a.url,{a,primary,full}];
+}));
+function searchEntries(input,source=indexByUrl.values()){
+  const q=norm(input).replace(/^#/,""),terms=q.split(/\s+/);
+  const matches=[];
+  for(const {a,primary,full} of source){
+    if(!terms.every(t=>full.includes(t)))continue;
+    const rank=primary.includes(q)?0:primary.some(s=>s.startsWith(q))?1:primary.some(s=>s.includes(q))?2:3;
+    matches.push({a,rank});
+  }
+  return matches.sort((x,y)=>x.rank-y.rank).map(x=>x.a);
+}
+function searchBox(field,box,quick){
+  let cursor=-1,rows=[];
+  function redraw(){
+    const q=field.value.trim();
+    cursor=-1;rows=[];box.replaceChildren();box.scrollTop=0;
+    if(!q){
+      if(quick)box.textContent="输入关键词查找物质，支持多个词一起搜索。";
+      return;
+    }
+    const found=searchEntries(q);
+    const count=document.createElement("div");
+    count.className="search-count";count.role="status";
+    count.textContent=found.length?"找到 "+found.length+" 条"+(found.length>12?"，显示前 12 条":""):"没有匹配结果，试试更短的名称或 CAS 号。";
+    box.append(count);
+    for(const a of found.slice(0,12)){
+      const row=document.createElement("a");
+      row.className="line";row.href=a.url;
+      row.innerHTML='<span><strong>'+esc(a.title)+'</strong><small>'+esc([a.english,a.cas].filter(Boolean).join(" · "))+'</small></span><small>'+esc(a.category)+'</small>';
+      rows.push(row);box.append(row);
+    }
+    if(found.length>12){
+      const more=document.createElement("a");
+      more.className="more-results";more.textContent="查看全部 "+found.length+" 条 ›";
+      more.href="library.html?q="+encodeURIComponent(q);
+      box.append(more);rows.push(more);
+    }
+  }
+  field.addEventListener("input",redraw);
+  field.addEventListener("keydown",e=>{
+    if(e.isComposing)return;
+    if(e.key==="Escape"&&!quick){field.value="";redraw();return}
+    if(!rows.length)return;
+    if(e.key==="Enter"){
+      e.preventDefault();
+      rows[Math.max(cursor,0)].click();
+    }else if(["ArrowDown","ArrowUp"].includes(e.key)){
+      e.preventDefault();rows[cursor]?.classList.remove("highlight");
+      cursor=e.key==="ArrowDown"?(cursor+1)%rows.length:cursor<=0?rows.length-1:cursor-1;
+      rows[cursor].classList.add("highlight");
+      rows[cursor].scrollIntoView({block:"nearest"});
+    }
+  });
+  if(!quick)field.form.onsubmit=e=>{e.preventDefault();redraw();field.focus()};
+  return redraw;
+}
+if($("#search"))searchBox($("#search"),$("#matches"),false);
+const quickSearch=$("#quick-search"), quickInput=$("#quick-input");
+const refreshQuick=searchBox(quickInput,$("#quick-results"),true);
+function openSearch(){
+  if(document.querySelector("dialog[open]"))return;
+  setMenu(false);
+  quickInput.value=$("#search")?.value||"";
+  refreshQuick();quickSearch.showModal();quickInput.focus();quickInput.select();
+}
+$(".lookup").onclick=openSearch;
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.isComposing&&!e.target.closest("input,textarea,select,[contenteditable]")){
+    e.preventDefault();openSearch();
+  }
+});
+
 
 /* 最近查询 + 收藏 */
 const storedRecent = store("recent");
@@ -137,7 +247,7 @@ if($("#clock")){
     const peak=pts?.reduce((p,q)=>p[1]>=q[1]?p:q);
     const avg=v=>v?(v[0]+v[1])/2:0;
     const tp=avg(a.peakRange), half=avg(r);
-    const oral=!pts && a.route==="口服" && r && tp ? oralModel(tp,half) : null;
+    const oral=!pts && ["口服","鼻腔给药"].includes(a.route) && r && tp ? oralModel(tp,half) : null;
     const patch=!pts && a.route==="经皮" && r && tp && a.patchRange ? patchModel(tp,half,avg(a.patchRange)) : null;
     const model=oral||patch;
     const end=pts?pts.at(-1)[0]:patch?avg(a.patchRange)+r[1]*4:model?tp+half*4:r?r[1]*4:a.peakRange[1]*1.3;
@@ -147,16 +257,16 @@ if($("#clock")){
       return date(d)===date(start)?hm(d):pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+hm(d);
     };
     const stats=pts?[["采样点",pts.length+" 个"],["采样最高",peak[1]+" "+esc(a.unit)],["采样峰时",peak[0]+" h"],["末次采样",pts.at(-1)[0]+" h"]]:
-      [["达峰时间",a.peak?fmt(a.peak):(a.route&&a.route.includes("静脉")?"立即":"未收录")],["半衰期",a.half?fmt(a.half):"未收录"],["时间起点",hm(start)],["横轴终点",time(end)]];
+      [["达峰时间",a.peak?fmt(a.peak):"未收录"],["半衰期",a.half?fmt(a.half):"未收录"],["时间起点",hm(start)],["横轴终点",time(end)]];
     $("#metrics").innerHTML=stats.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join("");
     const src=a.curve_source||a.label_source;
     const modeNote=pts?'实测浓度（'+esc(a.unit)+'）· '+esc(a.condition||"采样记录"):
-      patch?'<a href="about.html#model">经皮贴剂示意 ↗</a> · 达峰后维持，取下后按半衰期消除；相对量，非实测或药效':
-      model?'<a href="about.html#model">口服吸收与消除示意 ↗</a> · 相对峰值，非实测或药效':
-      r&&a.route&&a.route.includes("静脉")?'<a href="about.html#model">静脉给药后理论消除示意 ↗</a> · 给药后立即达峰，相对量，非实测或药效':
-      r?'<a href="about.html#model">理论消除示意 ↗</a> · 相对量，非实测或药效':'达峰时间区间 · 非药效';
-    $("#notes").innerHTML=(fixed?'起点 '+date(start)+' '+hm(start)+' · ':'')+modeNote+
-      (src?'　<a href="'+esc(src)+'">数据来源 ↗</a>':'');
+      patch?'<a href="about.html#model">经皮贴剂示意 ›</a> · 达峰后维持，取下后按半衰期消除；相对量，非实测或药效':
+      model?'<a href="about.html#model">'+esc(a.route)+'吸收与消除示意 ›</a> · 相对峰值，非实测或药效':
+      r&&a.route&&a.route.includes("静脉")?'<a href="about.html#model">静脉制剂消除示意 ›</a> · 仅展示消除相，不含输注与分布过程':
+      r?'<a href="about.html#model">理论消除示意 ›</a> · 仅消除相，起点不代表给药时间':'达峰时间区间 · 非药效';
+    $("#notes").innerHTML=(a.condition&&!pts?esc(a.condition)+" · ":"")+(fixed?'起点 '+date(start)+' '+hm(start)+' · ':'')+modeNote+
+      (src?'　<button type="button" class="source-btn" data-source="'+esc(src)+'">曲线出处</button>':'');
     const W=Math.max(176,Math.round($("#graph").getBoundingClientRect().width)), H=W<270?132:160;
     const L=30,R=W-17,B=H-29,T=12;
     const X=t=>L+(R-L)*t/end,Y=y=>B-y*(B-T), max=pts?peak[1]:1;
@@ -192,7 +302,7 @@ if($("#clock")){
     }
     const elapsed=(now-start)/3600000;
     if(fixed&&elapsed>=0&&elapsed<=end)svg+=line(X(elapsed),T,X(elapsed),B,"var(--text)","3 3")+label(Math.min(R-10,Math.max(L+12,X(elapsed))),10,"现在");
-    const ariaLabel=pts?"血药浓度实测记录":patch?"经皮贴剂相对浓度示意":model?"口服后相对浓度先上升后下降":r?"理论消除相对量":"达峰区间";
+    const ariaLabel=pts?"血药浓度实测记录":patch?"经皮贴剂相对浓度示意":model?a.route+"后相对浓度先上升后下降":r?"理论消除相对量":"达峰区间";
     $("#graph").innerHTML='<svg width="100%" height="'+H+'" role="img" aria-label="'+ariaLabel+'">'+svg+'</svg>';
   }
   $("#clock").onclick=()=>{$("#timebox").hidden=!$("#timebox").hidden;draw()};
@@ -202,43 +312,100 @@ if($("#clock")){
   function tick(){draw();setTimeout(tick,60010-Date.now()%60000)}tick();document.addEventListener("visibilitychange",draw);
 }
 if($("#rows")){
-  const all=[...$("#rows").children], f=$("#filters");
-  let page=0,chosen=[],observed=false,kinetics=false;
+  const rows=$("#rows"), f=$("#filters"), field=$("#within"), order=$("#order");
+  const byUrl=new Map([...rows.children].map(node=>[node.querySelector("a").getAttribute("href"),node]));
+  const subset=[...byUrl].map(([url,node])=>{
+    const current=indexByUrl.get(url);
+    if(current)return current;
+    // 索引异常时仍提供静态卡片，避免整批新条目被过滤掉。
+    const a={url,title:node.dataset.title,tags:JSON.parse(node.dataset.tags),mass:node.dataset.mass};
+    return {a,primary:[norm(a.title)],full:norm(node.textContent)};
+  });
+  const boxes=[...f.querySelectorAll('input[type=checkbox]')];
+  const key=x=>x.id?"type:"+x.id:"tag:"+x.value;
+  const state=history.state?.catalog||{};
+  const show=new URLSearchParams(location.search).get("show");
+  const preset=["graded","curve-data"].includes(show)?["type:"+show]:[];
+  let page=state.page||0,chosen=state.chosen||preset,atlas=!!state.atlas;
+  field.value=state.query??new URLSearchParams(location.search).get("q")??"";
+  order.selectedIndex=state.order||0;
+  function sync(){for(const x of boxes)x.checked=chosen.includes(key(x))}
   function render(){
-    const ordered=all.filter(r=>{
-      const a=entries.find(a=>a.url===r.querySelector("a").getAttribute("href"));
-      return (!chosen.length||chosen.some(t=>a.tags.includes(t)))&&(!observed||a.points)&&(!kinetics||a.half);
-    });
-    if($("#order").selectedIndex===1)ordered.sort((a,b)=>a.dataset.title.localeCompare(b.dataset.title,"zh-CN"));
-    if($("#order").selectedIndex===2)ordered.sort((a,b)=>+a.dataset.mass- +b.dataset.mass);
-    const total=Math.ceil(ordered.length/5);
-    $("#rows").replaceChildren(...ordered.slice(page*5,page*5+5));
-    if(!total)$("#rows").textContent="没有符合条件的物质，请调整筛选。";
-    $("#pager").replaceChildren();
-    function jump(title,p){
-      let b=document.createElement("button");b.textContent=title;b.disabled=p<0||p>=total;
-      b.classList.toggle("primary",p===page);
-      b.onclick=()=>{page=p;render();$("#rows").scrollIntoView()};
-      $("#pager").append(b);
+    sync();
+    const tags=chosen.filter(s=>s.startsWith("tag:")).map(s=>s.slice(4));
+    const ordered=searchEntries(field.value,subset).filter(a=>
+      (!tags.length||tags.some(t=>a.tags.includes(t)))&&(!$("#graded").checked||a.grades)&&(!$("#curve-data").checked||a.points||a.half||a.peak)&&(!$("#observed").checked||a.points)&&(!$("#kinetics").checked||a.half));
+    if(order.selectedIndex===1)ordered.sort((a,b)=>a.title.localeCompare(b.title,"zh-CN"));
+    if(order.selectedIndex===2)ordered.sort((a,b)=>(+a.mass||Infinity)-(+b.mass||Infinity));
+    const size=rows.dataset.all==="true"?Math.max(1,ordered.length):10;
+    const total=Math.ceil(ordered.length/size);
+    page=Math.max(0,Math.min(page,total-1));
+    rows.replaceChildren(...ordered.slice(page*size,(page+1)*size).map(a=>byUrl.get(a.url)));
+    rows.classList.toggle("atlas",atlas);
+    for(const id of ["atlas","list"]){
+      const active=(id==="atlas")===atlas;
+      $("#"+id).classList.toggle("on",active);$("#"+id).setAttribute("aria-pressed",active);
     }
-    jump("‹",page-1);for(let i=0;i<total;i++)jump(i+1,i);jump("›",page+1);
-    $("#pager").append("共 "+ordered.length+" 条");
+    $("#found-count").textContent=ordered.length+" 条";
+    const chips=$("#active-filters");chips.replaceChildren();
+    function action(label,run){
+      const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=run;chips.append(b);
+    }
+    for(const x of boxes.filter(x=>x.checked)){
+      action((x.id?x.parentElement.textContent:x.value)+" ×",()=>{chosen=chosen.filter(k=>k!==key(x));page=0;render()});
+    }
+    if(chosen.length||field.value)action("清空条件",()=>{chosen=[];field.value="";page=0;render()});
+    if(!total)rows.textContent="没有匹配结果，请减少关键词或清空筛选条件。";
+    const pager=$("#pager");pager.replaceChildren();
+    function jump(title,p){
+      const b=document.createElement("button");b.textContent=title;b.disabled=p<0||p>=total;
+      b.setAttribute("aria-label",title==="‹"?"上一页":title==="›"?"下一页":"第 "+title+" 页");
+      if(p===page){b.className="primary";b.setAttribute("aria-current","page")}
+      b.onclick=()=>{page=p;render();$(".catalog-search").scrollIntoView({block:"start"});$("#pager .primary").focus({preventScroll:true})};
+      pager.append(b);
+    }
+    if(total>1){
+      jump("‹",page-1);
+      const center=Math.max(1,Math.min(page,total-2));
+      for(let i=0;i<total;i++){
+        if(total<=5||i===0||i===total-1||Math.abs(i-center)<2)jump(i+1,i);
+        else if(Math.abs(i-center)===2)pager.append("…");
+      }
+      jump("›",page+1);
+    }
+    history.replaceState({...history.state,catalog:{page,chosen,query:field.value,order:order.selectedIndex,atlas}},"");
   }
-  $("#order").onchange=()=>{page=0;render()};
-  $("#dismiss").onclick=()=>f.classList.remove("opened");
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")f.classList.remove("opened")});
-  $("#filter-open").onclick=()=>f.classList.toggle("opened");
+  field.oninput=order.onchange=()=>{page=0;render()};
+  const tagFind=$("#tag-find");
+  function searchTags(){
+    for(const x of f.querySelectorAll(".tag-choices label"))x.hidden=!norm(x.textContent).includes(norm(tagFind.value));
+  }
+  tagFind.oninput=searchTags;
+  tagFind.onkeydown=e=>{if(e.key==="Enter")e.preventDefault()};
+  function toggleFilter(show){
+    f.classList.toggle("opened",show);$("#filter-open").setAttribute("aria-expanded",show);
+    $("#filter-shade").hidden=!show;
+    if(show){sync();tagFind.value="";searchTags();$("#dismiss").focus()}
+    else if($("#filter-open").offsetWidth)$("#filter-open").focus({preventScroll:true});
+  }
+  $("#filter-open").onclick=()=>toggleFilter(true);
+  $("#dismiss").onclick=$("#filter-shade").onclick=()=>toggleFilter(false);
+  matchMedia("(max-width:800px)").addEventListener("change",()=>toggleFilter(false));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&f.classList.contains("opened"))toggleFilter(false)});
   f.onsubmit=e=>{
-    e.preventDefault();chosen=[...f.querySelectorAll('input:checked:not([id])')].map(x=>x.value);
-    observed=$("#observed").checked;kinetics=$("#kinetics").checked;page=0;render();f.classList.remove("opened");
+    e.preventDefault();tagFind.value="";searchTags();chosen=boxes.filter(x=>x.checked).map(key);page=0;render();toggleFilter(false);
+    if($(".catalog-search").getBoundingClientRect().top<65)$(".catalog-search").scrollIntoView();
   };
-  f.onreset=()=>{chosen=[];observed=kinetics=false;page=0;render()};
-  for(const id of ["list","atlas"])$("#"+id).onclick=()=>{
-    $("#rows").classList.toggle("atlas",id==="atlas");
-    for(const b of ["list","atlas"])$("#"+b).classList.toggle("on",id===b);
-  };
+  f.onreset=e=>{e.preventDefault();tagFind.value="";searchTags();chosen=[];page=0;render()};
+  for(const id of ["list","atlas"])$("#"+id).onclick=()=>{atlas=id==="atlas";render()};
+  rows.addEventListener("click",e=>{
+    if(e.target.closest("a,button,details")||window.getSelection().toString())return;
+    e.target.closest(".result")?.querySelector(".rowname a")?.click();
+  });
   render();
 }
+
+
 if($("#amount")){
   function convert(){
     const v=$("#amount").valueAsNumber*[1,1000,.001][$("#unit").selectedIndex];
@@ -248,16 +415,44 @@ if($("#amount")){
 }
 
 
+if($(".report-card")){
+  for(const card of document.querySelectorAll(".report-card")){
+    card.onclick=e=>{
+      if(!e.target.closest("a,button")&&!getSelection().toString())card.querySelector("h3 a").click();
+    };
+  }
+}
 if($("#report-search")){
+  $("#report-search").value=history.state?.reportQuery||"";
+  $("#report-type").value=history.state?.reportKind||"";
   const reports=[...document.querySelectorAll(".report-card")];
-  function filterReports(){
+  let reportPage=history.state?.reportPage||0;
+  function filterReports(reset=false){
+    if(reset)reportPage=0;
     const q=$("#report-search").value.trim().toLowerCase(),kind=$("#report-type").value;
     let total=0;
     for(const el of reports){
-      el.hidden=!!((kind && kind!==el.dataset.type)||!el.textContent.toLowerCase().includes(q));
-      if(!el.hidden)total++;
+      el.hidden=!!((kind && kind!==el.dataset.type)||!norm(el.textContent+" "+el.dataset.text).includes(norm(q)));
+      if(!el.hidden){
+        el.hidden=Math.floor(total/12)!==reportPage;
+        total++;
+      }
     }
-    $("#report-count").textContent="共 "+total+" 份";
+    const pager=$("#report-pager"),pages=Math.ceil(total/12);
+    pager.replaceChildren();
+    if(reportPage>=pages && reportPage>0){reportPage=0;return filterReports()}
+    if(pages>1){
+      for(const step of [-1,1]){
+        const btn=document.createElement("button");
+        btn.textContent=step<0?"上一页":"下一页";
+        btn.disabled=reportPage+step<0||reportPage+step>=pages;
+        btn.onclick=()=>{reportPage+=step;filterReports();$(".record-query").scrollIntoView({block:"center"})};
+        pager.append(btn);
+        if(step<0)pager.append(" "+(reportPage+1)+" / "+pages+" ");
+      }
+    }
+    $("#report-count").textContent="共 "+total+" 篇";
+    history.replaceState({...history.state,reportPage,reportQuery:$("#report-search").value,reportKind:kind},"");
     $("#no-report").hidden=!!total;
   }
   $("#report-search").oninput=$("#report-type").onchange=filterReports;
